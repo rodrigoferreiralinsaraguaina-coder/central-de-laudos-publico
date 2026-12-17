@@ -1,0 +1,4 @@
+﻿"data_envio";"data_exame";"atendimento";"local";"tipo_atendimento";"exame";"convenio";"arquivo_laudo";"destinatario";"retificacao";"competencia_faturamento";"valor_previsto";"valor_pago";"data_pagamento";"situacao_pagamento";"motivo_glosa";"recurso";"data_recurso";"resultado_recurso";"medico"
+"02/12/2026";"01/12/2026";"EX-0001";"EXA";"ambulatorial";"ETT";"Particular";"";"";"";"";"";"";"";"";"";"";"";"";"Dra. Exemplo Fictícia"
+"02/12/2026";"01/12/2026";"EX-0002";"EXA";"ambulatorial";"ETT";"Convênio Exemplo";"";"";"";"";"";"";"";"";"";"";"";"";"Dra. Exemplo Fictícia"
+"03/12/2026";"02/12/2026";"EX-0003";"EXB";"internação";"ETE";"Convênio Exemplo";"";"";"";"";"";"";"";"";"";"";"";"";"Dr. Sócio Fictício"

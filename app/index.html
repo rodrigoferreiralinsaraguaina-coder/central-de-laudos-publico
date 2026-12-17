@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Laudos</title>
+<link rel="icon" type="image/svg+xml" href="marca/icone.svg">
+<style>
+:root{
+  /* paleta padrão — personalize as cores aqui */
+  --bg:#f5f4f1; --surface:#ffffff; --surface-2:#fafafa; --border:#e4e6e8; --text:#24323d; --muted:#6c7780;
+  --accent:#56718a; --accent-soft:#e7eef5; --accent-text:#4a6278; --beige:#e9e4da;
+  --green:#1f8a4c; --green-soft:#e3f4ea; --red:#c2412d; --red-soft:#fbe9e5; --amber:#b7791f; --amber-soft:#fcf1dc;
+  --blue:#2f6fb2; --blue-soft:#e5eef8; --violet:#6b4fb3; --violet-soft:#eee9f8;
+  --shadow:0 1px 2px rgba(16,32,40,.05),0 2px 8px rgba(16,32,40,.04); --radius:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1a2129; --surface-2:#1f2831; --border:#2a3540; --text:#e6ecf1; --muted:#97a4ae;
+  --accent:#9cc2c4; --accent-soft:#25323f; --accent-text:#b9d6d7; --beige:#5a5040;
+  --green:#4cc283; --green-soft:#16362a; --red:#ef7a64; --red-soft:#3d221d; --amber:#e3a94c; --amber-soft:#3a2e17;
+  --blue:#6ea6e6; --blue-soft:#1b2d44; --violet:#a991ea; --violet-soft:#2a2342; --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1a2129; --surface-2:#1f2831; --border:#2a3540; --text:#e6ecf1; --muted:#97a4ae;
+  --accent:#9cc2c4; --accent-soft:#25323f; --accent-text:#b9d6d7; --beige:#5a5040;
+  --green:#4cc283; --green-soft:#16362a; --red:#ef7a64; --red-soft:#3d221d; --amber:#e3a94c; --amber-soft:#3a2e17;
+  --blue:#6ea6e6; --blue-soft:#1b2d44; --violet:#a991ea; --violet-soft:#2a2342; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--border);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 8px 16px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+.brand img{width:148px;height:auto;display:block}
+.brand small{color:var(--muted);font-size:11.5px;letter-spacing:2px;text-transform:uppercase}
+.logo-escuro{display:none !important}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo-claro{display:none !important} :root:not([data-theme="light"]) .logo-escuro{display:block !important} }
+:root[data-theme="dark"] .logo-claro{display:none !important}
+:root[data-theme="dark"] .logo-escuro{display:block !important}
+.btn.primary{color:var(--surface)}
+nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:9px 11px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:500;text-align:left}
+nav button svg{width:18px;height:18px;flex:none}
+nav button:hover{background:var(--surface-2);color:var(--text)}
+nav button.on{background:var(--accent-soft);color:var(--accent-text)}
+nav .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:18px}
+.aside-foot{margin-top:auto;padding:10px 8px 0;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+main{padding:26px 32px 48px;max-width:1280px;width:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.2px}
+.top p{margin:2px 0 0;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--surface);padding:7px 13px;border-radius:9px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn.ghost:hover{color:var(--text);background:var(--surface-2)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn svg{width:16px;height:16px}
+.icon-btn{border:0;background:none;cursor:pointer;color:var(--muted);padding:4px;border-radius:7px;display:inline-flex}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.icon-btn svg{width:16px;height:16px}
+select.ctl,input.ctl{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:6px 10px}
+.grid{display:grid;gap:16px}
+.grid>*,main{min-width:0}
+.list-item .grow div{overflow-wrap:anywhere}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+.kpi .lbl{color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:7px}
+.kpi .lbl i{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;font-style:normal}
+.kpi .lbl i svg{width:15px;height:15px}
+.kpi .val{font-size:25px;font-weight:650;margin-top:8px;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.kpi .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.t-acc{background:var(--accent-soft);color:var(--accent-text)} .t-green{background:var(--green-soft);color:var(--green)}
+.t-red{background:var(--red-soft);color:var(--red)} .t-amber{background:var(--amber-soft);color:var(--amber)}
+.t-blue{background:var(--blue-soft);color:var(--blue)} .t-violet{background:var(--violet-soft);color:var(--violet)}
+.cols-2{grid-template-columns:1.6fr 1fr} .cols-2b{grid-template-columns:1fr 1fr}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:var(--amber-soft);color:var(--text);margin-bottom:16px;border:1px solid color-mix(in srgb,var(--amber) 30%,transparent)}
+.alert svg{width:18px;height:18px;color:var(--amber);flex:none;margin-top:2px}
+.alert.demo{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 30%,transparent)} .alert.demo svg{color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.empty svg{width:30px;height:30px;opacity:.5;display:block;margin:0 auto 6px}
+.list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:0}
+.time{font-variant-numeric:tabular-nums;font-weight:600;width:48px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 96px;gap:10px;align-items:center;font-size:13px}
+.bar-track{height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--accent)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font-size:11px}
+.day{margin-bottom:14px}
+.day-h{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600}
+.day-h small{color:var(--muted);font-weight:400}
+.day.today .day-h{color:var(--accent-text)}
+.appt{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:6px;cursor:pointer}
+.appt:hover{border-color:var(--accent)}
+.appt select{border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:3px 6px;font-size:12.5px}
+.doc{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2)}
+.doc i{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;flex:none}
+.cta{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,var(--accent-soft),var(--surface));}
+.cta svg.big{width:44px;height:44px;color:var(--accent);flex:none}
+dialog{border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--text);width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,20,25,.45)}
+.dlg-h{padding:18px 22px 6px;display:flex;justify-content:space-between;align-items:center}
+.dlg-h h2{margin:0;font-size:17px}
+.form{padding:10px 22px 4px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:8px 10px;color:var(--text);font-size:14px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.hint{font-size:11.5px;color:var(--muted)}
+.dlg-f{padding:16px 22px 20px;display:flex;justify-content:space-between;gap:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.err{background:var(--red);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+@media (max-width: 980px){ .cols-2,.cols-2b{grid-template-columns:1fr} }
+@media (max-width: 760px){
+  .app{grid-template-columns:1fr} aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}
+  .brand{padding:4px 8px;flex-direction:row;border:0;margin:0} .brand img{width:72px} nav{display:flex;flex-wrap:wrap;gap:4px} nav button{width:auto} .aside-foot{display:none}
+  main{padding:18px 16px 40px} .form{grid-template-columns:1fr} .bar-row{grid-template-columns:90px 1fr 80px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <img class="logo-claro" src="marca/logo-claro.svg" alt="Central de Laudos">
+      <img class="logo-escuro" src="marca/logo-escuro.svg" alt="Central de Laudos">
+      <small>Central de Laudos</small>
+    </div>
+    <nav id="nav"></nav>
+    <div class="aside-foot"><span id="foot-hoje"></span>
+      <button class="icon-btn" id="tema" title="Tema claro/escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlg-form">
+  <div class="dlg-h"><h2 id="dlg-t"></h2><button type="button" class="icon-btn" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="form" id="dlg-body"></div>
+  <div class="dlg-f"><div><button type="button" class="btn ghost" id="dlg-del" style="color:var(--red)">Excluir</button></div>
+    <div class="row"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary">Salvar</button></div></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I = {
+  painel:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+  agenda:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+  laudos:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 15h2l1.2-2.5 1.6 4.5 1.2-2H16"/>',
+  fat:'<path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h3"/>',
+  gastos:'<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="M15 18l-6-6 6-6"/>', right:'<path d="M9 18l6-6-6-6"/>',
+  alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"/>',
+  down:'<path d="M12 5v14M5 12l7 7 7-7"/>', open:'<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  folder:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>'
+};
+const ic = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+// ---------- utilidades ----------
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const SEM = ["dom","seg","ter","qua","qui","sex","sáb"];
+function pData(s){ if(!s) return null; let m = String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m) return new Date(+m[3],m[2]-1,+m[1]);
+  m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})$/); if(m) return new Date(+m[1],m[2]-1,+m[3]); return null; }
+const fData = d => d ? `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}` : "";
+const isoData = d => d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}` : "";
+const mesDe = d => d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}` : "";
+const nomeMes = m => { const [a,b] = m.split("-"); return `${MESES[b-1]} ${a}`; };
+const curtoMes = m => { const [a,b] = m.split("-"); return `${MESES[b-1].slice(0,3)}/${a.slice(2)}`; };
+const somaMes = (m, n) => { const [a,b] = m.split("-").map(Number); const d = new Date(a, b-1+n, 1); return mesDe(d); };
+function pValor(s){ if(s==null||String(s).trim()==="") return null; let t = String(s).replace(/R\$|\s/g,""); if(t.includes(",")) t = t.replace(/\./g,"").replace(",","."); const v = Number(t); return isNaN(v)?null:v; }
+const brl = v => v==null ? "sem valor" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const soma = (arr, f) => arr.reduce((s,x)=>{ const v = f(x); return v==null? s : s+v; }, 0);
+const chave = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().toLowerCase();
+const arr = x => Array.isArray(x) ? x : (x == null ? [] : [x]);
+const mesEnvio = e => mesDe(pData(e.data_envio) || pData(e.data_exame));
+
+function toast(msg, err){ const t = $("#toast"); t.textContent = msg; t.className = "toast show" + (err?" err":""); clearTimeout(t._h); t._h = setTimeout(()=>t.className="toast", 2600); }
+async function api(path, opt={}){
+  const r = await fetch(path, {...opt, headers:{"X-Token":TOKEN,"Content-Type":"application/json"}});
+  const j = await r.json().catch(()=>({erro:"Resposta inválida do servidor."}));
+  if(!r.ok) throw new Error(j.erro || "Erro");
+  return j;
+}
+
+// ---------- estado ----------
+const S = { view: localStorage.getItem("cl.view") || "painel", dados: null, pend: null, info: null,
+  mes: mesDe(new Date()), semana: inicioSemana(new Date()), agFiltro: "semana", visao: (()=>{ try{ return localStorage.getItem("cl.visao") || "clinica"; }catch{ return "clinica"; } })() };
+function inicioSemana(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const w = (x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
+
+const VIEWS = [
+  ["painel","Painel","painel"],["agenda","Agenda e atendimentos","agenda"],["laudos","Laudos de eco","laudos"],
+  ["faturamento","Faturamento","fat"],["consultorio","Financeiro","gastos"]];
+function renderNav(){
+  const glosas = (S.dados?.glosas||[]).filter(g=>chave(g.situacao_recurso)==="a recorrer").length;
+  $("#nav").innerHTML = VIEWS.map(([k,l,i]) => `<button class="${S.view===k?"on":""}" data-v="${k}">${ic(i)}<span>${l}</span>${k==="faturamento"&&glosas?`<span class="badge">${glosas}</span>`:""}</button>`).join("");
+}
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(!b) return; S.view = b.dataset.v; try{localStorage.setItem("cl.view",S.view)}catch{} render(); });
+
+function render(){ renderNav(); const v = {painel,agenda,laudos,faturamento,consultorio}[S.view] || painel; $("#main").innerHTML = (S.dados?.demo?demoBanner():"") + v(); window.scrollTo(0,0); }
+const demoBanner = () => `<div class="alert demo">${ic("info")}<div><b>Modo demonstração.</b> Mostrando os dados fictícios de <code>demonstracao</code>. Para usar os dados reais, abra pelo atalho <b>Abrir Central de Laudos</b>.</div></div>`;
+
+function header(t, sub, actions=""){ return `<div class="top"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:""}</div><div class="row">${actions}</div></div>`; }
+function mesPicker(){ return `<div class="row"><button class="icon-btn" data-mes="-1">${ic("left")}</button><b style="min-width:128px;text-align:center;text-transform:capitalize">${nomeMes(S.mes)}</b><button class="icon-btn" data-mes="1">${ic("right")}</button></div>`; }
+function kpi(lbl, val, sub, tone, icon){ return `<div class="card kpi"><div class="lbl"><i class="${tone}">${ic(icon,2)}</i>${lbl}</div><div class="val">${val}</div>${sub?`<div class="sub">${sub}</div>`:""}</div>`; }
+const vazio = (msg, icon="info") => `<div class="empty">${ic(icon,1.6)}${msg}</div>`;
+
+const STATUS = { agendado:["Agendado","t-blue"], confirmado:["Confirmado","t-violet"], realizado:["Realizado","t-green"], faltou:["Faltou","t-amber"], cancelado:["Cancelado","t-red"] };
+const TIPO_TOM = { consulta:"t-acc", retorno:"t-acc", ett:"t-blue", ets:"t-blue", ete:"t-violet", eex:"t-amber", eef:"t-amber", ecg:"t-green", mapa:"t-red", holter:"t-red" };
+const TIPOS = { Consulta:["Consulta"], Retorno:["Retorno"], ETT:["ETT — transtorácico"], ETS:["ETS — eco com strain"], ETE:["ETE — transesofágico"],
+  EEX:["EEX — eco estresse físico"], EEF:["EEF — eco estresse farmacológico"], ECG:["ECG"], MAPA:["MAPA"], HOLTER:["Holter"], DOPPLER:["Doppler vascular"], US:["Ultrassom"], OUTRO:["Outro"] };
+const pill = (txt, tone) => `<span class="pill ${tone}">${esc(txt)}</span>`;
+const SIT_PAG = { "pago":"t-green", "pago a menor":"t-amber", "glosado":"t-red", "nao pago":"t-red", "aguardando":"t-blue" };
+
+// ---------- cálculos ----------
+// Entradas do mês (mês de referência dos serviços):
+// - relatórios de pagamento dos locais (repasse real, pela competência do relatório);
+// - pagamentos conferidos no histórico de laudos, exceto de locais que já têm relatório naquele mês (evita contar duas vezes);
+// - consultas realizadas e marcadas como recebidas.
+// Regras de recebimento (config/recebimentos.csv): até a data "pago_ate", tudo daquela origem está recebido.
+function pagoAte(local, origem){
+  const rs = S.dados.recebimentos;
+  const r = rs.find(x=>chave(x.origem)===chave(origem) && (!x.local || chave(x.local)===chave(local)))
+         || rs.find(x=>chave(x.origem)==="todos" && chave(x.local)===chave(local));
+  return r ? pData(r.pago_ate) : null;
+}
+const itemRecebido = r => { const lim = pagoAte(r.local, r.origem), dt = pData(r.data_exame); return !!(lim && dt && dt <= lim); };
+const consultaParticular = a => ["consulta","retorno"].includes(chave(a.tipo)) && chave(a.convenio).startsWith("particular");
+function consultaRecebida(a){
+  if(chave(a.recebido)==="sim") return true;
+  if(!consultaParticular(a)) return false;
+  const lim = pagoAte("", "consultas-particulares"), dt = pData(a.data);
+  return !!(lim && dt && dt <= lim);
+}
+function entradasMes(m){
+  const d = S.dados;
+  const rels = d.relatorios.filter(r=>r.competencia===m);
+  const locaisRel = new Set(rels.map(r=>chave(r.local)));
+  const relatorios = soma(rels, r=>pValor(r.valor_pago));
+  const relRecebido = soma(rels.filter(itemRecebido), r=>pValor(r.valor_pago));
+  const pagos = soma(d.envios.filter(e=>mesDe(pData(e.data_pagamento))===m && !locaisRel.has(chave(e.local))), e=>pValor(e.valor_pago));
+  const consultas = soma(d.agenda.filter(a=>chave(a.status)==="realizado" && consultaRecebida(a) && mesDe(pData(a.data))===m), a=>pValor(a.valor));
+  const total = relatorios + pagos + consultas, recebido = relRecebido + pagos + consultas;
+  return { relatorios, pagos, consultas, total, recebido, aReceber: total - recebido };
+}
+// Tudo o que está nos relatórios e ainda não foi recebido (todas as competências)
+function aReceberGeral(){
+  const pend = S.dados.relatorios.filter(r=>!itemRecebido(r));
+  const porComp = {}; pend.forEach(r=>{ const k = `${r.competencia}|${r.origem}`; porComp[k] = (porComp[k]||0) + (pValor(r.valor_pago)||0); });
+  return { total: soma(pend, r=>pValor(r.valor_pago)), itens: pend.length, porComp };
+}
+// ---------- resultado (regra de sócios) ----------
+// Você e o sócio (se houver) dividem receitas e despesas. Visão "clínica" = sua parte × fator_clinica (config/faturamento.csv).
+// Receita = o que o financeiro pagou a você (repasses). Despesa = a sua parte das despesas.
+// Os relatórios dos locais NÃO entram no resultado: são controle/conferência e "a receber".
+const fator = () => S.visao === "minha" ? 1 : (Number(S.dados.fator) || 2);
+const repassesDoMes = m => S.dados.repasses.filter(r=>mesDe(pData(r.data))===m);
+const receitasMes = m => soma(repassesDoMes(m), r=>pValor(r.valor)) * fator();
+const gastosMes = m => soma(S.dados.gastos.filter(g=>mesDe(pData(g.data))===m), g=>pValor(g.valor)) * fator();
+const producaoMes = m => soma(S.dados.relatorios.filter(r=>r.competencia===m), r=>pValor(r.valor_pago));
+function visaoToggle(){
+  return `<div class="seg" title="Clínica = sua parte × ${Number(S.dados.fator)||2} (sócios meio a meio)">
+    <button data-visao="clinica" class="${S.visao!=="minha"?"on":""}">Clínica (×${Number(S.dados.fator)||2})</button>
+    <button data-visao="minha" class="${S.visao==="minha"?"on":""}">Minha parte</button></div>`;
+}
+
+function barChart(series, labels, fmt){
+  const W = 640, H = 220, P = {l:76, r:8, t:12, b:26};
+  const dmax = Math.max(0, ...series.flatMap(s=>s.vals)), max = Math.max(1, dmax) * 1.12;
+  if(!dmax) fmt = () => "";
+  const gw = (W-P.l-P.r)/labels.length, bw = Math.min(22, (gw-14)/series.length);
+  let g = "";
+  for(let i=0;i<=4;i++){ const v = max*i/4, y = H-P.b-(H-P.t-P.b)*i/4;
+    g += `<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--border)" ${i?'stroke-dasharray="3 4"':''}/><text x="${P.l-8}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`; }
+  labels.forEach((lb,i)=>{ const x0 = P.l + gw*i + (gw - bw*series.length - 4*(series.length-1))/2;
+    series.forEach((s,j)=>{ const v = s.vals[i]||0, h = (H-P.t-P.b)*v/max, x = x0 + j*(bw+4);
+      g += `<rect x="${x}" y="${H-P.b-h}" width="${bw}" height="${Math.max(h, v?2:0)}" rx="4" fill="${s.cor}"><title>${s.nome} · ${lb}: ${s.fmt?s.fmt(v):v}</title></rect>`; });
+    g += `<text x="${P.l+gw*i+gw/2}" y="${H-8}" text-anchor="middle">${lb}</text>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+const kfmt = v => v>=1000 ? "R$ " + (v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " mil" : "R$ " + Math.round(v);
+
+// ---------- PAINEL ----------
+function painel(){
+  const d = S.dados, hoje = pData(d.hoje), m = S.mes;
+  const agHoje = d.agenda.filter(a=>a.data===d.hoje && !["cancelado"].includes(chave(a.status))).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const realizadosMes = d.agenda.filter(a=>chave(a.status)==="realizado" && mesDe(pData(a.data))===m).length;
+  const laudosMes = d.envios.filter(e=>mesEnvio(e)===m);
+  const rec = receitasMes(m), gas = gastosMes(m), saldo = rec - gas, prod = producaoMes(m);
+  const semValor = d.agenda.filter(a=>chave(a.status)==="realizado" && mesDe(pData(a.data))===m && pValor(a.valor)==null).length;
+  const meses = Array.from({length:6},(_,i)=>somaMes(m, i-5));
+  const proximos = d.agenda.filter(a=>{ const x = pData(a.data); return x && x>hoje && ["agendado","confirmado"].includes(chave(a.status)); })
+    .sort((a,b)=>pData(a.data)-pData(b.data) || a.hora.localeCompare(b.hora)).slice(0,6);
+  const p = S.pend;
+  const pendHtml = p && p.resumo ? `<div class="alert">${ic("alert")}<div>${esc(p.resumo)}<div class="small muted" style="margin-top:4px">Para resolver, peça ao Claude nesta pasta (ex.: “registrar laudos enviados de outubro”).</div></div></div>` : "";
+  const porExame = {}; laudosMes.forEach(e=>{ const k = (e.exame||"?").toUpperCase(); porExame[k]=(porExame[k]||0)+1; });
+  return header(saudacao() + (d.nome_profissional ? `, ${esc(d.nome_profissional)}` : ""), `${SEM[hoje.getDay()]}, ${hoje.getDate()} de ${MESES[hoje.getMonth()]} de ${hoje.getFullYear()}`, visaoToggle() + mesPicker())
+  + pendHtml
+  + `<div class="grid kpis">
+      ${kpi("Atendimentos hoje", agHoje.length, agHoje.filter(a=>chave(a.status)==="realizado").length + " realizados", "t-acc", "users")}
+      ${kpi("Consultas realizadas", realizadosMes, "no mês" + (semValor?` · ${semValor} sem valor`:""), "t-green", "check")}
+      ${kpi("Laudos enviados", laudosMes.length, Object.entries(porExame).map(([k,v])=>`${k} ${v}`).join(" · ") || "nenhum registrado no mês", "t-violet", "laudos")}
+      ${kpi("Receitas recebidas", brl(rec), repassesDoMes(m).length ? `${repassesDoMes(m).length} recebimento(s) do financeiro` : "nenhum recebimento lançado", "t-blue", "coin")}
+      ${kpi("Despesas", brl(gas), S.visao==="minha" ? "sua parte" : `sua parte × ${fator()}`, "t-red", "down")}
+      ${kpi("Resultado líquido", `<span style="color:${saldo>=0?"var(--green)":"var(--red)"}">${brl(saldo)}</span>`, S.visao==="minha" ? "sua parte" : "da clínica (receitas − despesas)", saldo>=0?"t-green":"t-red", "check")}
+      ${(()=>{ const ar = aReceberGeral(); const comps = Object.keys(ar.porComp).sort().map(k=>{ const [c,o]=k.split("|"); return `${ORIGEM_NOME[o]||o} ${c.split("-").reverse().join("/")}`; });
+        return kpi("A receber (relatórios)", brl(ar.total), ar.itens ? `${ar.itens} itens · ${comps.join(", ")}` : "tudo recebido", "t-amber", "alert"); })()}
+    </div>
+    ${realizadosCard(m)}
+    
+    ${prod ? `<p class="small muted" style="margin:-6px 0 16px">Produção do mês nos relatórios dos locais: <b>${brl(prod)}</b> (seu repasse, só controle; não entra no resultado).</p>` : ""}
+    <div class="card" style="margin-bottom:16px"><h3>Recebimentos por local <small>pago até · o que vem depois é a receber</small></h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+      ${S.dados.recebimentos.map(r=>{ const lim = pData(r.pago_ate), dias = lim ? Math.round((pData(d.hoje)-lim)/864e5) : null;
+        const nome = r.local ? `${esc(r.local)}${chave(r.origem)!=="todos"?` · ${ORIGEM_NOME[r.origem]||esc(r.origem)}`:""}` : "Consultas particulares";
+        const tom = dias==null ? "t-blue" : dias<=7 ? "t-green" : dias<=45 ? "t-amber" : "t-red";
+        return `<div style="padding:12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border)" title="${esc(r.descricao)}">
+          <div style="font-weight:600;font-size:13px">${nome}</div>
+          <div style="margin:4px 0">${pill("pago até "+(r.pago_ate||"—"), tom)}</div>
+          <div class="small muted">${r.dia_pagamento?`paga: ${esc(r.dia_pagamento)} · `:""}${dias!=null&&dias>0?`a receber de ${fData(new Date(lim.getTime()+864e5))} em diante`:"em dia"}</div></div>`; }).join("")}
+      </div></div>
+    <div class="grid cols-2" style="margin-bottom:16px">
+      <div class="card"><h3>Receitas × despesas <span class="legend"><span style="--c:var(--accent)">Receitas</span><span style="--c:var(--red)">Despesas</span></span></h3>
+        ${barChart([{nome:"Receitas",cor:"var(--accent)",vals:meses.map(receitasMes),fmt:brl},{nome:"Despesas",cor:"var(--red)",vals:meses.map(gastosMes),fmt:brl}], meses.map(curtoMes), kfmt)}
+        <div class="small muted">${S.visao==="minha" ? "Sua parte: o que o financeiro te pagou e a sua parte das despesas." : `Clínica: o que o financeiro te pagou × ${fator()} e a sua parte das despesas × ${fator()}.`} Pela data do recebimento/despesa.</div></div>
+      <div class="card"><h3>Hoje <button class="btn sm" data-novo-ag="${d.hoje}">${ic("plus")}Novo</button></h3>
+        ${agHoje.length ? agHoje.map(apptLinha).join("") : vazio("Nenhum atendimento hoje.","agenda")}</div>
+    </div>
+    <div class="grid cols-2b">
+      <div class="card"><h3>Próximos atendimentos <button class="btn sm ghost" data-ir="agenda">Ver agenda</button></h3>
+        ${proximos.length ? proximos.map(a=>`<div class="list-item"><div style="width:74px" class="small"><b>${esc(a.data.slice(0,5))}</b> <span class="muted">${esc(a.hora)}</span></div><div class="grow">${tipoPill(a)} <span class="muted small">${esc(a.local)}</span></div><div class="small">${esc(a.identificacao)}</div></div>`).join("") : vazio("Nada agendado.","agenda")}</div>
+      <div class="card"><h3>Laudos por mês <button class="btn sm ghost" data-ir="laudos">Ver laudos</button></h3>
+        ${barChart([{nome:"Laudos",cor:"var(--violet)",vals:meses.map(x=>d.envios.filter(e=>mesEnvio(e)===x).length)}], meses.map(curtoMes), v=>Math.round(v))}</div>
+    </div>`;
+}
+// Exames realizados no mês (pela data do exame, a partir do histórico de laudos) × situação do faturamento do local.
+// Faturado = há extrato/relatório de exames do local para aquele mês em consultorio/extratos.csv. Só contagem: nenhum valor estimado.
+function realizadosCard(m){
+  const d = S.dados, ex = d.envios.filter(e=>chave(e.retificacao)!=="sim" && mesDe(pData(e.data_exame))===m);
+  if(!ex.length) return "";
+  const med = e => (d.socio && chave(e.medico)===chave(d.socio)) ? "socio" : "eu";
+  const locais = [...new Set(ex.map(e=>e.local))].sort();
+  const linhas = locais.map(loc=>{
+    const it = ex.filter(e=>e.local===loc), n = k=>it.filter(e=>med(e)===k).length;
+    const porEx = {}; it.forEach(e=>{ const k=(e.exame||"?").toUpperCase(); porEx[k]=(porEx[k]||0)+1; });
+    const conv = it.filter(e=>e.convenio && chave(e.convenio)!=="todos").length;
+    const exts = d.extratos.filter(x=>chave(x.local)===chave(loc) && x.referencia===m && !/consulta/i.test(x.tipo||""));
+    const sit = !exts.length ? pill("a faturar","t-amber") : exts.some(x=>/parcial|di[aá]rio|atendimentos/i.test(x.tipo||"")) ? pill("faturado em parte","t-blue") : pill("faturado","t-green");
+    return `<tr><td><b>${esc(loc)}</b></td><td class="num">${n("eu")}</td><td class="num">${n("socio")}</td><td class="num"><b>${it.length}</b></td>
+      <td class="small">${Object.entries(porEx).map(([k,v])=>`${esc(k)} ${v}`).join(" · ")}</td><td class="small muted">${conv ? `${conv} de ${it.length}` : "—"}</td><td>${sit}</td></tr>`; }).join("");
+  const tot = k => ex.filter(e=>med(e)===k).length, nSocio = esc(d.socio||"Sócio");
+  return `<div class="card" style="margin-bottom:16px"><h3>Exames realizados em ${MESES[+m.slice(5)-1]} <small>pela data do exame · laudos enviados (seus e do sócio)</small></h3>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Local</th><th class="num">Você</th><th class="num">${nSocio}</th><th class="num">Total</th><th>Exames</th><th>Convênio informado</th><th>Faturamento</th></tr></thead>
+    <tbody>${linhas}<tr><td><b>Total</b></td><td class="num"><b>${tot("eu")}</b></td><td class="num"><b>${tot("socio")}</b></td><td class="num"><b>${ex.length}</b></td><td colspan="3"></td></tr></tbody></table></div>
+    <div class="small muted" style="margin-top:6px">“Faturado” = já existe extrato/relatório de exames do local para este mês. Laudos de outro mês enviados agora contam no mês do exame.</div></div>`;
+}
+function saudacao(){ const h = new Date().getHours(); return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; }
+const tipoPill = a => pill(a.tipo||"—", TIPO_TOM[chave(a.tipo)]||"t-acc");
+function apptLinha(a){ const st = STATUS[chave(a.status)]||[a.status,"t-blue"];
+  return `<div class="list-item" data-edit-ag="${esc(a.id)}" style="cursor:pointer"><div class="time">${esc(a.hora)}</div><div class="grow">${tipoPill(a)} <span class="small muted">${esc(a.local)}</span><div class="small">${esc(a.identificacao)}${a.convenio?` · <span class="muted">${esc(a.convenio)}</span>`:""}</div></div>${pill(st[0],st[1])}</div>`; }
+
+// ---------- AGENDA ----------
+function agenda(){
+  const d = S.dados, ini = S.semana, dias = Array.from({length:7},(_,i)=>{ const x = new Date(ini); x.setDate(x.getDate()+i); return x; });
+  const fim = dias[6], hojeS = d.hoje;
+  const daSemana = d.agenda.filter(a=>{ const x = pData(a.data); return x && x>=ini && x<=fim; });
+  const cont = k => daSemana.filter(a=>chave(a.status)===k).length;
+  const tit = `${ini.getDate()} ${MESES[ini.getMonth()].slice(0,3)} – ${fim.getDate()} ${MESES[fim.getMonth()].slice(0,3)} ${fim.getFullYear()}`;
+  return header("Agenda e atendimentos", "Consultas e exames de todas as unidades num só lugar.",
+    `<button class="btn" data-sem="hoje">Hoje</button><button class="icon-btn" data-sem="-1">${ic("left")}</button><b style="min-width:150px;text-align:center">${tit}</b><button class="icon-btn" data-sem="1">${ic("right")}</button><button class="btn primary" data-novo-ag="">${ic("plus")}Novo atendimento</button>`)
+  + `<div class="grid kpis">
+      ${kpi("Na semana", daSemana.length, "", "t-acc", "agenda")}
+      ${kpi("Realizados", cont("realizado"), "", "t-green", "check")}
+      ${kpi("Agendados / confirmados", cont("agendado")+cont("confirmado"), "", "t-blue", "users")}
+      ${kpi("Faltas / cancelados", cont("faltou")+cont("cancelado"), "", "t-amber", "alert")}
+    </div>`
+  + dias.map(x=>{ const ds = fData(x), it = daSemana.filter(a=>a.data===ds).sort((a,b)=>a.hora.localeCompare(b.hora));
+      return `<div class="day ${ds===hojeS?"today":""}"><div class="day-h">${SEM[x.getDay()]}, ${x.getDate()} de ${MESES[x.getMonth()]}<small>${it.length?it.length+" atendimento(s)":""}</small>
+        <button class="btn sm ghost" style="margin-left:auto" data-novo-ag="${ds}">${ic("plus")}Adicionar</button></div>
+        ${it.map(a=>{ const st = chave(a.status);
+          return `<div class="appt" data-edit-ag="${esc(a.id)}"><div class="time">${esc(a.hora)}</div>${tipoPill(a)}<div class="grow"><b>${esc(a.identificacao)||"<span class='muted'>sem identificação</span>"}</b> <span class="muted small">· ${esc(a.local)}${a.convenio?" · "+esc(a.convenio):""}</span>${a.observacao?`<div class="small muted">${esc(a.observacao)}</div>`:""}</div>
+          <div class="small" style="text-align:right">${a.valor?brl(pValor(a.valor)):""}${a.valor&&chave(a.recebido)==="sim"?' <span style="color:var(--green)">✓</span>':""}</div>
+          <select data-status="${esc(a.id)}">${Object.entries(STATUS).map(([k,[l]])=>`<option value="${k}" ${k===st?"selected":""}>${l}</option>`).join("")}</select></div>`; }).join("")}
+      </div>`; }).join("")
+  + `<p class="small muted">Sem nome de paciente: identifique pelo nº do atendimento ou iniciais (regra da Central).</p>`;
+}
+
+const LOCAIS = () => [...S.dados.locais.filter(l=>chave(l.ativo)!=="nao").map(l=>l.local), "Consultório"];
+const CONVENIOS = () => [...new Set([...S.dados.agenda.map(a=>a.convenio), ...S.dados.envios.map(e=>e.convenio), "Particular"].filter(Boolean))];
+function formAgenda(a){
+  a = a || {};
+  return [
+    ["data","Data","date",isoData(pData(a.data))||isoData(new Date())],["hora","Hora","time",a.hora||"08:00"],
+    ["local","Local","select",a.local||LOCAIS()[0],LOCAIS()],["tipo","Procedimento","select",a.tipo||"Consulta",Object.keys(TIPOS),null,null,TIPOS],
+    ["identificacao","Nº da OS / atendimento","text",a.identificacao,null,"O nº da OS do local (é por ele que a conferência casa). Sem nome do paciente."],
+    ["convenio","Convênio","list",a.convenio||"",CONVENIOS()],
+    ["status","Situação","select",a.status||"agendado",Object.keys(STATUS),null,STATUS],
+    ["valor","Valor (R$)","text",a.valor,null,"Vazio = sem valor (não entra nas somas)"],
+    ["recebido","Recebido?","select",a.recebido||"não",["não","sim"]],
+    ["observacao","Observação","text",a.observacao,null,"Sem nome de paciente","full"]];
+}
+
+// ---------- LAUDOS ----------
+function laudos(){
+  const d = S.dados, m = S.mes, info = S.info;
+  const env = d.envios.filter(e=>mesEnvio(e)===m).sort((a,b)=>(pData(b.data_envio)||0)-(pData(a.data_envio)||0));
+  const n = k => env.filter(e=>chave(e.exame).startsWith(k)).length;
+  const ret = env.filter(e=>["sim","s","x"].includes(chave(e.retificacao))).length;
+  const exCor = {ett:"t-blue",ete:"t-violet",eex:"t-amber"};
+  return header("Laudos de ecocardiograma", "Os laudos são feitos no Projeto unificado do Claude (ETT · ETE · EEX). Aqui você acompanha o histórico.", mesPicker())
+  + `<div class="card cta" style="margin-bottom:16px">${ic("spark",1.5).replace("<svg","<svg class='big'")}
+      <div class="grow"><b style="font-size:15px">Fazer laudos no Claude</b><div class="muted small">Abre o Projeto “Laudos de ecocardiograma” no claude.ai. Os documentos mestres abaixo são os mesmos arquivos do Projeto.</div></div>
+      <button class="btn primary" data-abrir="claude">${ic("open")}Abrir o Claude</button></div>
+    <div class="grid kpis">
+      ${kpi("Laudos no mês", env.length, ret?`${ret} retificação(ões)`:"enviados", "t-acc", "laudos")}
+      ${kpi("ETT", n("ett"), "transtorácico", "t-blue", "laudos")}
+      ${kpi("ETE", n("ete"), "transesofágico", "t-violet", "laudos")}
+      ${kpi("EEX", n("eex"), "ecoestresse", "t-amber", "laudos")}
+    </div>
+    <div class="grid cols-2" style="margin-bottom:16px">
+      <div class="card"><h3>Laudos enviados em <span style="text-transform:capitalize">${nomeMes(m)}</span><small>${env.length} registro(s)</small></h3>
+        ${env.length ? `<div class="tbl-wrap"><table><tr><th>Envio</th><th>Exame em</th><th>Atendimento</th><th>Exame</th><th>Local</th><th>Convênio</th><th>Pagamento</th></tr>
+          ${env.map(e=>`<tr><td>${esc(e.data_envio)}</td><td>${esc(e.data_exame)}</td><td><b>${esc(e.atendimento)}</b></td><td>${pill(e.exame,exCor[chave(e.exame).slice(0,3)]||"t-acc")}${chave(e.tipo_atendimento).startsWith("intern")?' <span class="small muted">intern.</span>':""}</td><td>${esc(e.local)}</td><td>${esc(e.convenio)}</td><td>${e.situacao_pagamento?pill(e.situacao_pagamento,SIT_PAG[chave(e.situacao_pagamento)]||"t-blue"):'<span class="muted small">—</span>'}</td></tr>`).join("")}</table></div>`
+          : vazio(`Nenhum laudo registrado neste mês.<br><span class="small">Os laudos entram aqui quando você passa a lista mensal ao Claude (“registrar laudos enviados de ${MESES[+m.split("-")[1]-1]}”).</span>`,"laudos")}
+      </div>
+      <div class="card"><h3>Pastas de laudos</h3>
+        ${!info ? vazio("Carregando…") : info.pastas.map(p=>`<div class="list-item"><div class="grow"><b>${esc(p.local)}</b><div class="small muted">${p.pasta?esc(p.pasta):"pasta não configurada"}</div></div>
+          <div class="small" style="text-align:right">${p.existe?`<b>${p.pdfs}</b> PDF(s)${p.ultimo?`<div class="muted">último ${esc(p.ultimo)}</div>`:""}`:'<span class="muted">não encontrada</span>'}</div>
+          ${p.existe?`<button class="icon-btn" title="Abrir pasta" data-abrir="pasta-laudos" data-codigo="${esc(p.codigo)}">${ic("folder")}</button>`:""}</div>`).join("")}
+      </div>
+    </div>
+    <div class="card"><h3>Documentos mestres <small>versão do Projeto unificado</small></h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px">
+      ${!info ? vazio("Carregando…") : info.documentos.map(doc=>{ const tag = (doc.nome.match(/_(ETT|ETE|EEX|REGRAS)/)||[,"DOC"])[1]; const tone = {ETT:"t-blue",ETE:"t-violet",EEX:"t-amber"}[tag]||"t-acc";
+        return `<div class="doc"><i class="${tone}">${tag==="REGRAS"?"01":tag}</i><div class="grow"><div style="font-weight:600;font-size:13px;word-break:break-word">${esc(doc.nome.replace(/\.txt$/,"").replace(/^\d+_/,"").replace(/_/g," "))}</div><div class="small muted">${doc.kb} KB · ${esc(doc.alterado)}</div></div>
+          <button class="icon-btn" title="Abrir" data-abrir="documento" data-nome="${esc(doc.nome)}">${ic("open")}</button></div>`; }).join("")}
+      </div><p class="small muted" style="margin:12px 0 0">Somente leitura aqui: alterações nos documentos mestres continuam sendo feitas no Projeto do Claude.</p></div>`;
+}
+
+// ---------- FATURAMENTO ----------
+function faturamento(){
+  const d = S.dados;
+  const comps = [...new Set(d.envios.map(e=>e.competencia_faturamento).filter(Boolean))].sort().reverse();
+  if(!S.comp || !comps.includes(S.comp)) S.comp = comps[0] || "";
+  const env = d.envios.filter(e=>e.competencia_faturamento===S.comp);
+  const prev = soma(env,e=>pValor(e.valor_previsto)), pago = soma(env,e=>pValor(e.valor_pago));
+  const glosAbertas = d.glosas.filter(g=>chave(g.situacao_recurso)==="a recorrer");
+  const hoje = pData(d.hoje);
+  const porLocal = {}; env.forEach(e=>{ const l = porLocal[e.local] ||= {n:0,prev:0,pago:0,glos:0}; l.n++; l.prev+=pValor(e.valor_previsto)||0; l.pago+=pValor(e.valor_pago)||0; if(chave(e.situacao_pagamento)==="glosado") l.glos++; });
+  const porSit = {}; env.forEach(e=>{ const k = e.situacao_pagamento||"sem situação"; porSit[k]=(porSit[k]||0)+1; });
+  const naoFaturados = d.envios.filter(e=>!e.competencia_faturamento).length;
+  return header("Faturamento", "Resumo do que já está no histórico. Gerar relatório, enviar e conferir continuam pelo Claude (skill de faturamento).",
+    `${comps.length?`<select class="ctl" id="sel-comp">${comps.map(c=>`<option value="${c}" ${c===S.comp?"selected":""}>Competência ${c.split("-").reverse().join("/")}</option>`).join("")}</select>`:""}
+     <button class="btn" data-abrir="painel">${ic("open")}Painel financeiro</button><button class="btn ghost" data-abrir="faturamento">${ic("folder")}Pasta</button>`)
+  + (S.pend?.resumo ? `<div class="alert">${ic("alert")}<div>${esc(S.pend.resumo)}</div></div>` : "")
+  + devidoRecebidoCard()
+  + conferencia()
+  + `<h2 style="font-size:16px;margin:26px 0 12px">Faturamento pela Central</h2>
+    <div class="grid kpis">
+      ${kpi("Previsto", brl(prev), `${env.length} laudo(s) na competência`, "t-blue", "fat")}
+      ${kpi("Pago", brl(pago), prev?`${Math.round(pago/prev*100)}% do previsto`:"", "t-green", "coin")}
+      ${kpi("Diferença", brl(pago-prev), "", (pago-prev)<0?"t-red":"t-green", "down")}
+      ${kpi("Glosas a recorrer", glosAbertas.length, brl(soma(glosAbertas,g=>pValor(g.valor_glosado))), "t-amber", "alert")}
+    </div>
+    <div class="grid cols-2" style="margin-bottom:16px">
+      <div class="card"><h3>Por local</h3>${Object.keys(porLocal).length?`<div class="tbl-wrap"><table><tr><th>Local</th><th class="num">Laudos</th><th class="num">Previsto</th><th class="num">Pago</th><th class="num">Diferença</th><th class="num">Glosados</th></tr>
+        ${Object.entries(porLocal).map(([l,v])=>`<tr><td><b>${esc(l)}</b></td><td class="num">${v.n}</td><td class="num">${brl(v.prev)}</td><td class="num">${brl(v.pago)}</td><td class="num" style="color:${v.pago-v.prev<0?"var(--red)":"inherit"}">${brl(v.pago-v.prev)}</td><td class="num">${v.glos}</td></tr>`).join("")}</table></div>`
+        : vazio(comps.length?"Sem laudos nesta competência.":"Nenhuma competência faturada ainda.","fat")}
+        ${naoFaturados?`<p class="small muted" style="margin:10px 0 0">${naoFaturados} laudo(s) no histórico ainda sem competência de faturamento.</p>`:""}</div>
+      <div class="card"><h3>Situação dos pagamentos</h3>${env.length?`<div class="bars">${Object.entries(porSit).map(([k,v])=>`<div class="bar-row"><span>${pill(k,SIT_PAG[chave(k)]||"t-blue")}</span><div class="bar-track"><div class="bar-fill" style="width:${v/env.length*100}%"></div></div><span class="small muted" style="text-align:right">${v} laudo(s)</span></div>`).join("")}</div>`:vazio("—")}</div>
+    </div>
+    <div class="card"><h3>Glosas e recursos <small>${d.glosas.length} no total</small></h3>
+      ${d.glosas.length?`<div class="tbl-wrap"><table><tr><th>Local</th><th>Exame em</th><th>Atendimento</th><th>Exame</th><th>Motivo</th><th class="num">Glosado</th><th>Prazo</th><th>Situação</th></tr>
+      ${d.glosas.map(g=>{ const pz = pData(g.prazo_recurso), dias = pz?Math.round((pz-hoje)/864e5):null; const aberto = chave(g.situacao_recurso)==="a recorrer";
+        return `<tr><td>${esc(g.local)}</td><td>${esc(g.data_exame)}</td><td><b>${esc(g.atendimento)}</b></td><td>${esc(g.exame)}</td><td class="small">${esc(g.codigo_motivo_glosa)}</td><td class="num">${brl(pValor(g.valor_glosado))}</td>
+        <td>${esc(g.prazo_recurso)}${aberto&&dias!=null?`<div class="small" style="color:${dias<0?"var(--red)":dias<=5?"var(--amber)":"var(--muted)"}">${dias<0?"vencido":dias===0?"vence hoje":`faltam ${dias} dias`}</div>`:""}</td>
+        <td>${pill(g.situacao_recurso||"—", aberto?"t-amber":chave(g.situacao_recurso)==="revertido"?"t-green":"t-blue")}</td></tr>`; }).join("")}</table></div>`
+      : vazio("Nenhuma glosa registrada.","check")}
+    </div>`;
+}
+
+// ---------- CONFERÊNCIA com o relatório de pagamento do local ----------
+const osDe = s => String(s||"").replace(/\D/g,"");
+const ORIGEM_NOME = { exames:"Exames", consultorio:"Consultório" };
+const CONF_SIT = { ok:["Conferido","t-green"], divergente:["Divergente","t-amber"], sem_registro:["Sem registro no app","t-blue"], fora:["No app, fora do relatório","t-red"] };
+function relatoriosDisponiveis(){
+  const m = new Map();
+  S.dados.relatorios.forEach(r=>{ const k = `${r.local}|${r.origem}|${r.competencia}`; if(!m.has(k)) m.set(k,{k, local:r.local, origem:r.origem, comp:r.competencia}); });
+  return [...m.values()].sort((a,b)=>b.comp.localeCompare(a.comp) || a.local.localeCompare(b.local) || a.origem.localeCompare(b.origem));
+}
+function conferir(key){
+  const d = S.dados, [loc, orig, comp] = key.split("|");
+  const R = d.relatorios.filter(r=>r.local===loc && r.origem===orig && r.competencia===comp);
+  const noApp = new Map(), add = (os, x) => { if(!os) return; if(!noApp.has(os)) noApp.set(os, []); noApp.get(os).push(x); };
+  d.agenda.filter(a=>chave(a.local)===chave(loc) && !["cancelado","faltou"].includes(chave(a.status)))
+    .forEach(a=>add(osDe(a.identificacao), {fonte:"agenda", data:a.data, exame:a.tipo, convenio:a.convenio}));
+  d.envios.filter(e=>chave(e.local)===chave(loc)).forEach(e=>add(osDe(e.atendimento), {fonte:"laudo", data:e.data_exame, exame:e.exame, convenio:e.convenio}));
+  const usados = new Set();
+  const linhas = R.map(r=>{
+    if(!osDe(r.atendimento)){   // relatório antigo sem nº de OS: casa por data + procedimento
+      const a = d.agenda.find(a=>!usados.has(a.id) && chave(a.local)===chave(loc) && a.data===r.data_exame && chave(a.tipo)===chave(r.exame) && !["cancelado","faltou"].includes(chave(a.status)));
+      if(a){ usados.add(a.id); return {...r, atendimento:"—", sit:"ok", nota:"casado por data + procedimento"}; }
+      return {...r, atendimento:"—", sit:"sem_registro", nota:"relatório sem nº de OS"};
+    }
+    const m = noApp.get(osDe(r.atendimento)) || [];
+    let sit = "sem_registro", nota = "";
+    if(m.length){ const igual = m.find(x=>chave(x.exame)===chave(r.exame));
+      if(igual){ sit = "ok"; if(igual.data && igual.data!==r.data_exame){ sit = "divergente"; nota = `data no app: ${igual.data}`; } }
+      else { sit = "divergente"; nota = `no app: ${m.map(x=>x.exame).join(", ")}`; } }
+    return {...r, sit, nota};
+  });
+  const osRel = new Set(R.map(r=>osDe(r.atendimento)).filter(Boolean));
+  const fora = d.agenda.filter(a=>chave(a.local)===chave(loc) && chave(a.status)==="realizado" && mesDe(pData(a.data))===comp
+      && (orig==="consultorio" ? ["consulta","retorno"].includes(chave(a.tipo)) : !["consulta","retorno"].includes(chave(a.tipo)))
+      && !usados.has(a.id) && !osRel.has(osDe(a.identificacao)))
+    .map(a=>({data_exame:a.data, hora:a.hora, atendimento:a.identificacao||"(sem OS)", exame:a.tipo, procedimento:"", convenio:a.convenio, valor_pago:"", sit:"fora", nota: a.identificacao?"":"cadastre o nº da OS"}));
+  return { R, linhas: [...linhas, ...fora], loc, orig, comp };
+}
+function conferencia(){
+  const rels = relatoriosDisponiveis();
+  const btnImp = S.dados.demo ? "" : `<button class="btn primary" id="btn-importar">${ic("down")}Importar planilha</button><input type="file" id="arq-relatorio" accept=".xls,.xlsx" hidden>`;
+  if(!rels.length) return `<div class="card" style="margin-bottom:16px"><h3>Conferência com o relatório do local ${btnImp}</h3>${vazio("Nenhum relatório de pagamento importado ainda.<br><span class='small'>Importe a planilha de pagamento que o local manda (ou peça ao Claude: “conferir relatório do local”).</span>","fat")}</div>`;
+  if(!S.rel || !rels.some(r=>r.k===S.rel)) S.rel = rels[0].k;
+  const c = conferir(S.rel), f = S.confFiltro || "todos";
+  const cont = k => c.linhas.filter(l=>l.sit===k).length;
+  const totalRel = soma(c.R, r=>pValor(r.valor_pago));
+  const porEx = {}; c.R.forEach(r=>{ const e = porEx[r.exame] ||= {n:0,v:0}; e.n++; e.v += pValor(r.valor_pago)||0; });
+  const vis = f==="todos" ? c.linhas : c.linhas.filter(l=>l.sit===f);
+  return `<div class="card" style="margin-bottom:16px">
+    <h3><span>Conferência com o relatório do local</span><span class="row">
+      <select class="ctl" id="sel-rel">${rels.map(r=>`<option value="${esc(r.k)}" ${r.k===S.rel?"selected":""}>${esc(r.local)} · ${ORIGEM_NOME[r.origem]||esc(r.origem)} · ${r.comp.split("-").reverse().join("/")}</option>`).join("")}</select>${btnImp}</span></h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px">
+      ${[["No relatório", `${c.R.length}`, brl(totalRel), "t-acc"],["Conferidos", cont("ok"), "OS e exame batem", "t-green"],["Divergentes", cont("divergente"), "exame ou data diferente", "t-amber"],
+         ["Sem registro no app", cont("sem_registro"), "pago, mas não lançado aqui", "t-blue"],["Fora do relatório", cont("fora"), "realizado no app, não pago", "t-red"]]
+        .map(([l,v,s,t])=>`<div style="padding:12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border)"><div class="small muted">${l}</div><div style="font-size:21px;font-weight:650"><span class="pill ${t}" style="font-size:18px;padding:0 10px">${v}</span></div><div class="small muted">${s}</div></div>`).join("")}
+    </div>
+    <div class="small muted" style="margin-bottom:10px">${Object.entries(porEx).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<b>${esc(k)}</b> ${v.n} (${brl(v.v)})`).join(" · ")}</div>
+    <div class="row" style="margin-bottom:8px"><div class="seg">${[["todos","Todos"],["ok","Conferidos"],["divergente","Divergentes"],["sem_registro","Sem registro"],["fora","Fora do relatório"]].map(([k,l])=>`<button data-conf="${k}" class="${f===k?"on":""}">${l}</button>`).join("")}</div></div>
+    ${(()=>{ const lim = pagoAte(c.loc, c.orig); const rec = soma(c.R.filter(itemRecebido), r=>pValor(r.valor_pago));
+      return `<div class="small" style="margin-bottom:10px">Recebimento: ${lim?`pago até <b>${fData(lim)}</b> · `:""}recebido <b style="color:var(--green)">${brl(rec)}</b>${totalRel-rec>0.005?` · a receber <b style="color:var(--amber)">${brl(totalRel-rec)}</b>`:""}</div>`; })()}
+    ${vis.length ? `<div class="tbl-wrap" style="max-height:460px;overflow-y:auto"><table><tr><th>Data</th><th>OS</th><th>Exame</th><th>Convênio</th><th class="num">A pagar</th><th>Recebimento</th><th>Situação</th></tr>
+      ${vis.map(l=>`<tr><td>${esc(l.data_exame)} <span class="small muted">${esc(l.hora)}</span></td><td><b>${esc(l.atendimento)}</b></td>
+        <td>${pill(l.exame, TIPO_TOM[chave(l.exame)]||"t-acc")}${l.procedimento?`<div class="small muted" style="max-width:280px">${esc(l.procedimento)}</div>`:""}</td><td class="small">${esc(l.convenio)}</td>
+        <td class="num">${l.valor_pago?brl(pValor(l.valor_pago)):"—"}</td><td>${l.sit==="fora"?"—":itemRecebido({...l, local:c.loc, origem:c.orig})?pill("recebido","t-green"):pill("a receber","t-amber")}</td><td>${pill(CONF_SIT[l.sit][0], CONF_SIT[l.sit][1])}${l.nota?`<div class="small muted">${esc(l.nota)}</div>`:""}</td></tr>`).join("")}</table></div>`
+      : vazio("Nada nesta situação.","check")}
+    <p class="small muted" style="margin:10px 0 0">A conferência casa pelo nº da OS com a agenda do app e com o histórico de laudos. Nenhum nome de paciente é gravado: a planilha é lida e descartada.</p>
+  </div>`;
+}
+async function importarPlanilha(file){
+  toast("Lendo a planilha…");
+  try {
+    const r = await fetch("/api/importar-relatorio", {method:"POST", headers:{"X-Token":TOKEN, "X-Arquivo":encodeURIComponent(file.name), "Content-Type":"application/octet-stream"}, body:file});
+    const j = await r.json(); if(!r.ok) throw new Error(j.erro||"Erro");
+    const s = j.resumo; S.rel = `${s.local}|${s.origem}|${s.competencia}`; S.confFiltro = "todos";
+    toast(`${s.itens} exames importados (${s.competencia.split("-").reverse().join("/")}) · ${s.total_planilha}`);
+    if(s.avisos && [].concat(s.avisos).length) alert("Avisos:\n- " + [].concat(s.avisos).join("\n- "));
+    await carregar();
+  } catch(err){ toast(err.message, true); }
+}
+
+// ---------- DEVIDO × RECEBIDO (extratos dos locais × recebimentos do financeiro) ----------
+// Extratos (consultorio/extratos.csv) = sua parte devida por local e mês de referência.
+// Recebimento casa pelo local (origem) + "REF. MM/AAAA" do texto. Pagamentos de vários locais ou de faixa de meses ficam "sem mês definido".
+function refDoTexto(t){
+  t = String(t||"");
+  if(/REF\.?\s*\d{2}\/\d{4}\s+A\s+\d{2}\/\d{4}/i.test(t)) return null;              // faixa de meses
+  const m = t.match(/REF\.?\s*(\d{2})\s*\/\s*(20\d{2}|2\d{2})\b(?!\s*\/)/i);
+  if(!m) return null;
+  const ano = m[2].length===3 ? "20"+m[2].slice(1) : m[2];                             // "226" = 2026
+  return `${ano}-${m[1]}`;
+}
+function recebimentoDoLocal(r, local){
+  if(chave(r.origem)!==chave(local)) return false;
+  
+  return true;
+}
+function devidoRecebido(){
+  const d = S.dados, locais = [...new Set(d.extratos.map(e=>e.local))];
+  return locais.map(loc=>{
+    const ex = d.extratos.filter(e=>e.local===loc);
+    const refs = [...new Set(ex.map(e=>e.referencia))].sort();
+    const recs = d.repasses.filter(r=>recebimentoDoLocal(r, loc));
+    const lim = pagoAte(loc, "todos") || pagoAte(loc, "exames");   // regra "pago até" (config/recebimentos.csv)
+    const linhas = refs.map(ref=>{
+      const exr = ex.filter(e=>e.referencia===ref);
+      const devido = soma(exr, e=>pValor(e.valor_profissional));
+      // imposto proporcional à sua parte: imposto × (sua parte líquida ÷ líquido da nota); sem bruto/imposto no extrato = não informado
+      const parteImp = e=>{ const liq=pValor(e.valor_profissional)||0, vb=pValor(e.valor_bruto), im=pValor(e.imposto); return (vb && im!=null && !isNaN(im) && vb-im>0) ? im*liq/(vb-im) : null; };
+      const imps = exr.map(parteImp), impConhecido = imps.every(x=>x!==null);
+      const imposto = impConhecido ? imps.reduce((a,b)=>a+b,0) : null, bruto = impConhecido ? devido + imposto : null;
+      const rs = recs.filter(r=>refDoTexto(r.referencia)===ref);
+      const recebido = soma(rs, r=>pValor(r.valor));
+      const [ya, mo] = ref.split("-").map(Number), fimRef = new Date(ya, mo, 0);
+      const quitado = !!(lim && fimRef <= lim);
+      const dif = quitado ? 0 : devido - recebido;
+      const sit = quitado ? (Math.abs(devido - recebido) < 1 ? "ok" : "quitado") : Math.abs(dif) < 1 ? "ok" : recebido === 0 ? "sem" : dif > 0 ? "parcial" : "amais";
+      const notas = ex.filter(e=>e.referencia===ref).flatMap(e=>String(e.observacao||"").split(" · ").slice(1)).filter(o=>/inferido|considerado|recortada|metade|calculado/.test(o));
+      return { ref, bruto, imposto, devido, recebido, dif, sit, nrec: rs.length, obs: [...new Set(notas)].join(" · ") };
+    });
+    const semMes = d.repasses.filter(r=>(chave(r.origem).includes(chave(loc)) && chave(r.origem).startsWith("varios")) || (recebimentoDoLocal(r, loc) && !refDoTexto(r.referencia)));
+    return { loc, linhas, semMes, lim };
+  });
+}
+function devidoRecebidoCard(){
+  if(!S.dados.extratos.length) return "";
+  const SIT = { ok:["recebido","t-green"], quitado:["quitado (informado)","t-green"], sem:["sem recebimento","t-red"], parcial:["recebido em parte","t-amber"], amais:["recebido a mais","t-blue"] };
+  return devidoRecebido().map(g=>{
+    const tDev = soma(g.linhas, l=>l.devido), aberto = soma(g.linhas, l=>l.dif);
+    const semReg = soma(g.linhas.filter(l=>l.sit==="quitado"), l=>l.devido - l.recebido);
+    return `<div class="card" style="margin-bottom:16px"><h3><span>Devido × recebido · ${esc(g.loc)} <small>sua parte, por mês de referência${g.lim?` · quitado até ${fData(g.lim)}`:""}</small></span>
+      <small>devido ${brl(tDev)} · <b style="color:${aberto>1?"var(--amber)":"var(--green)"}">em aberto ${brl(aberto)} líquido</b></small></h3>
+      ${(()=>{ const ab=g.linhas.filter(l=>l.dif>1); if(!ab.length) return ""; const semImp=ab.filter(l=>l.imposto==null); const bI=soma(ab.filter(l=>l.imposto!=null),l=>l.bruto), iI=soma(ab.filter(l=>l.imposto!=null),l=>l.imposto);
+        return `<div class="small muted" style="margin-bottom:8px">Em aberto: ${bI?`bruto ${brl(bI)} − imposto ${brl(iI)} = líquido ${brl(bI-iI)}`:""}${semImp.length?`${bI?" · ":""}${semImp.map(l=>l.ref.split("-").reverse().join("/")).join(", ")} sem imposto informado (${brl(soma(semImp,l=>l.dif))})`:""}</div>`; })()}
+      ${semReg>1?`<div class="small muted" style="margin-bottom:8px">Meses quitados sem o pagamento correspondente na planilha do financeiro: ${brl(semReg)}. A receita do resultado só conta o que está lançado em Recebimentos.</div>`:""}
+      <div class="tbl-wrap"><table><tr><th>Referência</th><th class="num">Bruto</th><th class="num">Imposto</th><th class="num">Líquido (devido)</th><th class="num">Recebido</th><th class="num">Diferença</th><th>Situação</th></tr>
+      ${g.linhas.map(l=>`<tr><td><b>${l.ref.split("-").reverse().join("/")}</b>${l.obs?`<div class="small muted" style="max-width:340px">${esc(l.obs)}</div>`:""}</td>
+        <td class="num">${l.bruto!=null?brl(l.bruto):`<span class="muted" title="bruto e imposto não informados neste extrato">—</span>`}</td>
+        <td class="num">${l.imposto!=null?brl(l.imposto):`<span class="muted" title="imposto não informado">—</span>`}</td>
+        <td class="num"><b>${brl(l.devido)}</b></td><td class="num">${l.recebido?brl(l.recebido):"—"}${l.nrec>1?` <span class="small muted">(${l.nrec})</span>`:""}</td>
+        <td class="num" style="color:${l.dif>1?"var(--amber)":l.dif<-1?"var(--blue)":"inherit"}">${Math.abs(l.dif)<1?"—":brl(l.dif)}</td><td>${pill(SIT[l.sit][0], SIT[l.sit][1])}</td></tr>`).join("")}
+      </table></div>
+      ${g.semMes.length?`<div class="small" style="margin-top:12px"><b>Recebimentos sem mês definido</b> <span class="muted">(vários locais juntos ou faixa de meses; podem cobrir parte das diferenças acima)</span>
+        <ul style="margin:6px 0 0;padding-left:18px">${g.semMes.map(r=>`<li>${esc(r.data)} · ${brl(pValor(r.valor))} · ${esc(r.referencia)}</li>`).join("")}</ul></div>`:""}
+    </div>`; }).join("");
+}
+
+// ---------- GASTOS ----------
+const CATEGORIAS = ["Aluguel","Condomínio","Energia","Água","Internet/Telefone","Funcionários","Material de consumo","Equipamentos","Manutenção","Impostos","Contador","Conselho/Sociedades","Software/Sistemas","Marketing","Outros"];
+function consultorio(){
+  const d = S.dados, m = S.mes, F = fator();
+  const gm = d.gastos.filter(g=>mesDe(pData(g.data))===m).sort((a,b)=>pData(a.data)-pData(b.data));
+  const total = soma(gm,g=>pValor(g.valor))*F, pago = soma(gm.filter(g=>chave(g.situacao)==="pago"),g=>pValor(g.valor))*F;
+  const ant = gastosMes(somaMes(m,-1)), ent = receitasMes(m);
+  const rm = repassesDoMes(m).sort((a,b)=>pData(a.data)-pData(b.data));
+  const cats = {}; gm.forEach(g=>{ cats[g.categoria||"Outros"]=(cats[g.categoria||"Outros"]||0)+(pValor(g.valor)||0)*F; });
+  const catsArr = Object.entries(cats).sort((a,b)=>b[1]-a[1]), maxC = Math.max(1,...catsArr.map(c=>c[1]));
+  const recorrAnt = d.gastos.filter(g=>mesDe(pData(g.data))===somaMes(m,-1) && chave(g.recorrente)==="mensal"
+    && !gm.some(x=>chave(x.descricao)===chave(g.descricao) && chave(x.categoria)===chave(g.categoria)));
+  const meses = Array.from({length:6},(_,i)=>somaMes(m,i-5));
+  const hoje = pData(d.hoje);
+  const parte = v => F>1 ? `<div class="small muted">sua parte ${brl(v)}</div>` : "";
+  return header("Financeiro", S.visao==="minha" ? "Sua parte: o que o financeiro te pagou e a sua parte das despesas." : `Visão da clínica: sua parte × ${F} (você e ${esc(d.socio||"o sócio")} dividem receitas e despesas).`,
+    visaoToggle() + mesPicker() + `<button class="btn" data-novo-rep>${ic("plus")}Novo recebimento</button>` + (recorrAnt.length?`<button class="btn" id="repetir" title="Copia as despesas marcadas como mensais do mês anterior">${ic("copy")}Repetir mensais (${recorrAnt.length})</button>`:"") + `<button class="btn primary" data-novo-gasto>${ic("plus")}Nova despesa</button>`)
+  + `<div class="grid kpis">
+      ${kpi("Receitas recebidas", brl(ent), `${rm.length} recebimento(s)`, "t-blue", "coin")}
+      ${kpi("Despesas", brl(total), ant?`${total>=ant?"+":""}${Math.round((total-ant)/ant*100)}% vs mês anterior`:(F>1?`sua parte × ${F}`:"sua parte"), "t-red", "down")}
+      ${kpi("Resultado líquido", `<span style="color:${ent-total>=0?"var(--green)":"var(--red)"}">${brl(ent-total)}</span>`, F>1?"da clínica":"sua parte", (ent-total)>=0?"t-green":"t-red", "check")}
+      ${kpi("Despesas a pagar", brl(total-pago), `${gm.filter(g=>chave(g.situacao)!=="pago").length} conta(s)`, "t-amber", "alert")}
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Recebimentos do financeiro <small>valor que você recebeu${F>1?` · clínica = × ${F}`:""}</small></h3>
+      ${rm.length?`<div class="tbl-wrap"><table><tr><th>Data</th><th>Origem</th><th>Referência</th><th>Forma</th><th class="num">Taxa cartão</th><th class="num">Recebido</th>${F>1?`<th class="num">Clínica (×${F})</th>`:""}<th></th></tr>
+      ${rm.map(r=>`<tr><td>${esc(r.data)}</td><td>${esc(r.origem)}</td><td class="small">${esc(r.referencia)}</td><td class="small muted">${esc(r.forma_pagamento)}</td>
+        <td class="num small">${r.taxa_cartao?brl(pValor(r.taxa_cartao)):"—"}</td><td class="num"><b>${brl(pValor(r.valor))}</b></td>${F>1?`<td class="num">${brl((pValor(r.valor)||0)*F)}</td>`:""}
+        <td style="width:40px;text-align:right"><button class="icon-btn" title="Editar" data-edit-rep="${esc(r.id)}">${ic("edit")}</button></td></tr>`).join("")}</table></div>`
+      : vazio("Nenhum recebimento lançado neste mês. Use “Novo recebimento” (ou me passe os valores que eu lanço).","coin")}
+    </div>
+    <div class="grid cols-2b" style="margin-bottom:16px">
+      <div class="card"><h3>Por categoria</h3>${catsArr.length?`<div class="bars">${catsArr.map(([c,v])=>`<div class="bar-row"><span>${esc(c)}</span><div class="bar-track"><div class="bar-fill" style="width:${v/maxC*100}%;background:var(--red)"></div></div><span class="small" style="text-align:right">${brl(v)}</span></div>`).join("")}</div>`:vazio("Nenhum gasto neste mês.","gastos")}</div>
+      <div class="card"><h3>Últimos 6 meses <span class="legend"><span style="--c:var(--accent)">Receitas</span><span style="--c:var(--red)">Despesas</span></span></h3>${barChart([{nome:"Receitas",cor:"var(--accent)",vals:meses.map(receitasMes),fmt:brl},{nome:"Despesas",cor:"var(--red)",vals:meses.map(gastosMes),fmt:brl}], meses.map(curtoMes), kfmt)}</div>
+    </div>
+    <div class="card"><h3>Despesas <small>${gm.length} lançamento(s)${F>1?` · valores × ${F}`:""}</small></h3>
+      ${gm.length?`<div class="tbl-wrap"><table><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Pagamento</th><th>Situação</th><th class="num">Valor</th><th></th></tr>
+      ${gm.map(g=>{ const pg = chave(g.situacao)==="pago", venc = !pg && pData(g.data)<hoje;
+        return `<tr><td>${esc(g.data)}</td><td>${esc(g.categoria)}${chave(g.recorrente)==="mensal"?' <span class="small muted">↻</span>':""}</td><td>${esc(g.descricao)}</td><td class="small muted">${esc(g.forma_pagamento)}</td>
+        <td>${pill(pg?"pago":venc?"vencido":"a pagar", pg?"t-green":venc?"t-red":"t-amber")}</td><td class="num"><b>${brl((pValor(g.valor)||0)*F)}</b>${parte(pValor(g.valor)||0)}</td>
+        <td style="width:70px;text-align:right">${!pg?`<button class="icon-btn" title="Marcar como pago" data-pagar="${esc(g.id)}">${ic("check")}</button>`:""}<button class="icon-btn" title="Editar" data-edit-gasto="${esc(g.id)}">${ic("edit")}</button></td></tr>`; }).join("")}</table></div>`
+      : vazio("Nenhum lançamento. Clique em “Novo gasto”.","gastos")}
+    </div>`;
+}
+function formGasto(g){
+  g = g || {};
+  return [["data","Data (ou vencimento)","date",isoData(pData(g.data))||isoData(new Date())],["valor","Valor — sua parte (R$)","text",g.valor,null,"Sua parte. A visão da clínica multiplica pelo fator_clinica."],
+    ["categoria","Categoria","list",g.categoria||"",CATEGORIAS],["forma_pagamento","Forma de pagamento","select",g.forma_pagamento||"Pix",["Pix","Boleto","Cartão de crédito","Débito automático","Transferência","Dinheiro"]],
+    ["descricao","Descrição","text",g.descricao,null,"","full"],
+    ["situacao","Situação","select",g.situacao||"a pagar",["a pagar","pago"]],["recorrente","Repete todo mês?","select",g.recorrente||"não",["não","mensal"]],
+    ["observacao","Observação","text",g.observacao,null,"","full"]];
+}
+
+function formRepasse(r){
+  r = r || {};
+  const origens = [...new Set([...S.dados.repasses.map(x=>x.origem), "Consultas particulares", ...S.dados.locais.map(l=>l.local), "Vários / repasse do mês"].filter(Boolean))];
+  return [["data","Data do recebimento","date",isoData(pData(r.data))||isoData(new Date())],["valor","Valor recebido (R$)","text",r.valor,null,"O que caiu para você (líquido). A clínica = × fator_clinica."],
+    ["origem","Origem","list",r.origem||"",origens],["referencia","Referência","text",r.referencia,null,"Ex.: Local A REF. 07/2026, consultas da semana"],
+    ["forma_pagamento","Forma","select",r.forma_pagamento||"Pix",["Pix","Transferência","Cartão de crédito","Cartão de débito","Dinheiro","Boleto"]],
+    ["taxa_cartao","Taxa do cartão (R$)","text",r.taxa_cartao,null,"Se veio pelo cartão: valor da taxa descontada"],
+    ["observacao","Observação","text",r.observacao,null,"Sem nome de paciente","full"]];
+}
+
+// ---------- formulário ----------
+let dlgCtx = null;
+function abrirForm(titulo, campos, registro, lista){
+  dlgCtx = { lista, id: registro?.id || "" };
+  $("#dlg-t").textContent = titulo;
+  $("#dlg-del").style.visibility = registro?.id ? "visible" : "hidden";
+  $("#dlg-body").innerHTML = campos.map(([k,l,t,v,opts,hint,cls,labels])=>{
+    let inp;
+    if(t==="select") inp = `<select name="${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?"selected":""}>${esc(labels?.[o]?.[0]||o)}</option>`).join("")}</select>`;
+    else if(t==="list") inp = `<input name="${k}" list="dl-${k}" value="${esc(v)}" autocomplete="off"><datalist id="dl-${k}">${opts.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`;
+    else inp = `<input name="${k}" type="${t}" value="${esc(v)}" ${["data","hora"].includes(k)?"required":""}>`;
+    return `<label class="${cls||""}">${l}${inp}${hint?`<span class="hint">${esc(hint)}</span>`:""}</label>`; }).join("");
+  $("#dlg").showModal();
+}
+$("#dlg-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const o = Object.fromEntries(new FormData(e.target)); o.id = dlgCtx.id;
+  if(o.data) o.data = fData(pData(o.data));
+  try { await api(`/api/${dlgCtx.lista}`, {method:"POST", body: JSON.stringify(o)}); $("#dlg").close(); toast("Salvo."); await carregar(); }
+  catch(err){ toast(err.message, true); }
+});
+$("#dlg-del").addEventListener("click", async () => {
+  if(!confirm("Excluir este registro?")) return;
+  try { await api(`/api/${dlgCtx.lista}?id=${encodeURIComponent(dlgCtx.id)}`, {method:"DELETE"}); $("#dlg").close(); toast("Excluído."); await carregar(); }
+  catch(err){ toast(err.message, true); }
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$("#dlg").close()));
+
+// ---------- eventos ----------
+$("#main").addEventListener("click", async e => {
+  const t = e.target.closest("[data-mes],[data-sem],[data-novo-ag],[data-edit-ag],[data-novo-gasto],[data-edit-gasto],[data-novo-rep],[data-edit-rep],[data-visao],[data-pagar],[data-abrir],[data-ir],[data-conf],#repetir,#btn-importar");
+  if(!t || e.target.closest("select")) return;
+  const ds = t.dataset;
+  if(ds.visao){ S.visao = ds.visao; try{localStorage.setItem("cl.visao",S.visao)}catch{} render(); }
+  else if("novoRep" in ds){ abrirForm("Novo recebimento do financeiro", formRepasse(), null, "repasses"); }
+  else if(ds.editRep){ const r = S.dados.repasses.find(x=>x.id===ds.editRep); abrirForm("Editar recebimento", formRepasse(r), r, "repasses"); }
+  else if(t.id==="btn-importar"){ $("#arq-relatorio").value = ""; $("#arq-relatorio").click(); }
+  else if(ds.conf){ S.confFiltro = ds.conf; render(); }
+  else if(ds.mes){ S.mes = somaMes(S.mes, +ds.mes); render(); }
+  else if(ds.sem){ if(ds.sem==="hoje") S.semana = inicioSemana(new Date()); else { const x = new Date(S.semana); x.setDate(x.getDate()+7*ds.sem); S.semana = x; } render(); }
+  else if("novoAg" in ds){ const f = formAgenda(); if(ds.novoAg) f[0][3] = isoData(pData(ds.novoAg)); abrirForm("Novo atendimento", f, null, "agenda"); }
+  else if(ds.editAg){ const a = S.dados.agenda.find(x=>x.id===ds.editAg); abrirForm("Editar atendimento", formAgenda(a), a, "agenda"); }
+  else if("novoGasto" in ds){ abrirForm("Novo gasto", formGasto(), null, "gastos"); }
+  else if(ds.editGasto){ const g = S.dados.gastos.find(x=>x.id===ds.editGasto); abrirForm("Editar gasto", formGasto(g), g, "gastos"); }
+  else if(ds.pagar){ const g = {...S.dados.gastos.find(x=>x.id===ds.pagar), situacao:"pago"}; try{ await api("/api/gastos",{method:"POST",body:JSON.stringify(g)}); toast("Marcado como pago."); await carregar(); }catch(err){ toast(err.message,true); } }
+  else if(ds.ir){ S.view = ds.ir; render(); }
+  else if(ds.abrir){ try{ await api("/api/abrir",{method:"POST",body:JSON.stringify({tipo:ds.abrir,nome:ds.nome,codigo:ds.codigo})}); toast("Abrindo…"); }catch(err){ toast(err.message,true); } }
+  else if(t.id==="repetir"){
+    const ant = somaMes(S.mes,-1), ja = S.dados.gastos.filter(g=>mesDe(pData(g.data))===S.mes);
+    const novos = S.dados.gastos.filter(g=>mesDe(pData(g.data))===ant && chave(g.recorrente)==="mensal" && !ja.some(x=>chave(x.descricao)===chave(g.descricao) && chave(x.categoria)===chave(g.categoria)));
+    if(!novos.length){ toast("Os gastos mensais já estão neste mês."); return; }
+    const [a,mm] = S.mes.split("-").map(Number);
+    for(const g of novos){ const d0 = pData(g.data); const dia = Math.min(d0.getDate(), new Date(a,mm,0).getDate());
+      await api("/api/gastos",{method:"POST",body:JSON.stringify({...g, id:"", situacao:"a pagar", data: fData(new Date(a,mm-1,dia))})}); }
+    toast(`${novos.length} gasto(s) copiado(s) como “a pagar”.`); await carregar();
+  }
+});
+$("#main").addEventListener("change", async e => {
+  if(e.target.id==="sel-comp"){ S.comp = e.target.value; render(); return; }
+  if(e.target.id==="sel-rel"){ S.rel = e.target.value; S.confFiltro = "todos"; render(); return; }
+  if(e.target.id==="arq-relatorio"){ const f = e.target.files[0]; if(f) importarPlanilha(f); return; }
+  const id = e.target.dataset.status; if(!id) return;
+  const a = {...S.dados.agenda.find(x=>x.id===id), status: e.target.value};
+  try{ await api("/api/agenda",{method:"POST",body:JSON.stringify(a)}); toast("Situação atualizada."); await carregar(); }catch(err){ toast(err.message,true); }
+});
+
+// tema
+function aplicarTema(t){ if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+try{ aplicarTema(localStorage.getItem("cl.tema")); }catch{}
+$("#tema").addEventListener("click", () => {
+  const escuro = document.documentElement.dataset.theme ? document.documentElement.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const n = escuro ? "light" : "dark"; aplicarTema(n); try{ localStorage.setItem("cl.tema", n); }catch{}
+});
+
+// ---------- carga ----------
+async function carregar(){
+  try { S.dados = await api("/api/dados"); for(const k of ["locais","envios","glosas","agenda","gastos","relatorios","recebimentos","repasses","extratos"]) S.dados[k] = arr(S.dados[k]); }
+  catch(err){ $("#main").innerHTML = `<div class="alert">${ic("alert")}<div><b>Não foi possível carregar os dados.</b><br>${esc(err.message)}<br><span class="small">Confira se a janela da Central (PowerShell) ainda está aberta.</span></div></div>`; return; }
+  $("#foot-hoje").textContent = S.dados.hoje;
+  render();
+}
+(async () => {
+  await carregar();
+  api("/api/laudos-info").then(j=>{ S.info = {documentos: arr(j.documentos), pastas: arr(j.pastas)}; if(S.view==="laudos") render(); }).catch(()=>{});
+  api("/api/pendencias").then(j=>{ S.pend = j.pendencias; if(["painel","faturamento"].includes(S.view)) render(); }).catch(()=>{});
+})();
+</script>
+</body>
+</html>

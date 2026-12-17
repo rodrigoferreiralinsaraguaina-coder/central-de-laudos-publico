@@ -1,0 +1,542 @@
+ARQUIVO 03 — ECOCARDIOGRAMA TRANSESOFÁGICO (ETE/ETE3D) — COMPLETO
+Precedência: PARTE A > PARTE B > regras do ETT (arquivo 02).
+
+
+███████████████████████████████████████████████████████████████████
+PARTE A — AJUSTES DA UNIFICAÇÃO (antigo 03_ETE_AJUSTES_DA_UNIFICACAO) — PREVALECE
+███████████████████████████████████████████████████████████████████
+
+═══════════════════════════════════════════════════════════════════
+03 — ETE: AJUSTES DA UNIFICAÇÃO (PREVALECEM sobre o
+03_ETE_DOCUMENTO_MESTRE v1.4)
+Decisões do médico — versão 1.2
+═══════════════════════════════════════════════════════════════════
+
+COMO LER
+- O 03_ETE_DOCUMENTO_MESTRE continua valendo para o que é PRÓPRIO do
+  ETE: título, estrutura da página 2 (COMPLEMENTAÇÃO + CONCLUSÃO
+  curta), ordem fixa dos parágrafos, quebra de página, modelos de
+  valva mitral (prolapso/plastia, fusão comissural/múltiplos jatos),
+  visual e frases próprias do ETE.
+- Onde ele remete ao "Documento Mestre do Transtorácico", usar o
+  arquivo 02 (PARTE A, configuração consolidada + PARTE B, modelo-base
+  genérico do ETT; que
+  incluem arredondamento, volume do AE < 34 mL/m², regras de ditado e
+  de dados do aparelho).
+- Os itens abaixo SUBSTITUEM o que o documento mestre do ETE diz.
+
+───────────────────────────────────────────────────────────────────
+1. VISUAL — MANTIDO
+───────────────────────────────────────────────────────────────────
+O ETE mantém o seu visual (Calibri, cores, Letter, página 2 com
+Complementação + Conclusão). Não muda.
+
+───────────────────────────────────────────────────────────────────
+2. ASSINATURA E CABEÇALHO (substitui seções 0, 1 e 2.1)
+───────────────────────────────────────────────────────────────────
+- Assinatura padronizada (01_REGRAS_COMUNS, seção 1):
+      [NOME DO MÉDICO]
+      [Especialidade (RQE 000)] · [CRM-UF 0000]
+- SEM a linha de identificação do médico abaixo do título. O título fica sozinho
+  ("RELATÓRIO DE ECOCARDIOGRAMA TRANSESOFÁGICO 3D" ou sem "3D").
+
+───────────────────────────────────────────────────────────────────
+3. DESCRIÇÃO — MESMO ESTILO DO ETT (substitui seção 1.2, Descrição)
+───────────────────────────────────────────────────────────────────
+Usar o modelo estruturado do ETT (modelo-base do ETT, Descrição, e
+configuração consolidada, seção B), cada item em linha própria:
+  Septo interventricular — Movimento | Espessura
+  Parede posterior — Movimento | Espessura
+  Relação septo/parede: Normal ([X]; VN < 1,3)
+  Cavidade do ventrículo esquerdo — Tamanho | Função
+  Contração segmentar do VE (formato compacto, se alterada)
+  Aorta · Átrio esquerdo · Relação AO/AE (sem número) · Átrio direito
+  · Ventrículo direito · Pericárdio
+- Espessura: "Normal" / "Aumento discreto/moderado/importante".
+  Função: "Normal" / "Diminuição discreta/moderada/importante".
+  Tamanho: "Normal" / "Aumento discreto/moderado/importante".
+- Deixam de ser usados: "Septo do ventrículo esquerdo: …", "aumento
+  de grau X", "redução de grau X" e a linha "Geometria do ventrículo
+  esquerdo: …" na Descrição. Geometria (remodelamento/hipertrofia)
+  vai no parágrafo dos Ventrículos da Complementação e na Conclusão
+  curta, como no ETT (só na conclusão).
+
+───────────────────────────────────────────────────────────────────
+4. VALVAS — MESMO PADRÃO DO ETT (substitui seções 1.2, 2.4 e 2.6,
+   parte "Valvas")
+───────────────────────────────────────────────────────────────────
+- Frase normal, SEM caixa alta, SEM grau, uma linha por valva
+  (modelo-base do ETT, Valvas):
+  "Mitral: Normal." · "Mitral: Insuficiente." · "Aórtica: Espessada,
+  insuficiente." · "Mitral: Escape valvar ao Doppler." · "Aórtica:
+  Prótese biológica normofuncionante." · "Pulmonar: Sinais de
+  hipertensão pulmonar."
+- Modelos do ETE convertidos:
+  · Prolapso/plastia: "Mitral: Espessada, com prolapso do folheto
+    posterior (segmento P2), insuficiente."
+  · Fusão comissural: "Mitral: Espessada, com fusão comissural,
+    insuficiente."
+- O grau continua na Complementação e na Conclusão curta.
+
+───────────────────────────────────────────────────────────────────
+5. STRAIN — PADRÃO DO ETT (substitui seção 2.5)
+───────────────────────────────────────────────────────────────────
+- Sem sinal negativo; normal ≥ 18%.
+- Observação, após o Simpson, com as MESMAS frases do ETT
+  (02_ETT_CONFIGURACAO_CONSOLIDADA, seção C):
+  "Strain longitudinal global do VE (speckle tracking): [X]% (A4C
+  [X]%; A2C [X]%; A3C [X]%), [reduzido/dentro da normalidade/no
+  limite inferior da normalidade] (normal ≥ 18%), [padrão]."
+- Conclusão curta (em frase normal, formato do ETE):
+  · Reduzido segmentar: "- Strain longitudinal global do ventrículo
+    esquerdo reduzido, com alterações segmentares."
+  · Reduzido difuso: "- Strain longitudinal global do ventrículo
+    esquerdo reduzido, com comprometimento difuso e heterogêneo."
+  · Com FE normal, acrescentar: "- Disfunção subclínica do
+    ventrículo esquerdo."
+  · Normal, limítrofe ou heterogêneo por artefato: nada na Conclusão.
+- Mantida (só no ETE, a critério do médico) a frase da IM importante,
+  logo após a frase do strain: "Seria esperado um valor de strain
+  aumentado; por se encontrar limítrofe, considera-se que o strain
+  está diminuído para o quadro de insuficiência mitral importante."
+- Strain do VD: frases do ETT.
+
+───────────────────────────────────────────────────────────────────
+6. HIPERTENSÃO PULMONAR (substitui "só entra se ditada")
+───────────────────────────────────────────────────────────────────
+Havendo HP pela PSVD (36–50 discreto | 51–70 moderado | > 70 mmHg
+importante), mesmo sem ditado:
+- OBSERVAÇÃO: frase da PSVD (com o número, como já era no ETE) +
+  "Pressão sistólica estimada no ventrículo direito compatível com
+  hipertensão pulmonar de grau [X]." [frase aprovada].
+- CONCLUSÃO curta: "- Hipertensão pulmonar de grau [X]."
+- Valvas: "Pulmonar: Sinais de hipertensão pulmonar." (PSVD limítrofe
+  36–40 → avisar na pendência).
+- Sem frase dos 80%.
+- O NÚMERO da PSVD continua fora da Complementação e da Conclusão.
+- Sem cava (habitual no ETE): continua a pergunta Opção 1/Opção 2 da
+  seção 8 do documento mestre; sem PAD definida não há PSVD e,
+  portanto, não se classifica HP — avisar o médico.
+
+───────────────────────────────────────────────────────────────────
+7. NOME DO ARQUIVO E LOCAIS
+───────────────────────────────────────────────────────────────────
+- Laudo_ETE3D_<LOCAL>_Nome_SobrenomeDDMMAAAA_DD-MM-AAAA.pdf (ou
+  Laudo_ETE_<LOCAL>_... sem 3D). Substitui o nome sem local.
+- Locais do ETE: TODOS os locais cadastrados.
+- Layout do local igual ao do ETT (01_REGRAS_COMUNS, seção 4).
+- Saída: preferência do local (01_REGRAS_COMUNS, seção 3); confirmar
+  no 1º ETE de cada local.
+
+───────────────────────────────────────────────────────────────────
+8. PENDÊNCIAS HERDADAS DO ETE (ainda abertas)
+───────────────────────────────────────────────────────────────────
+[ ] Validar um ETE totalmente normal (Conclusão curta "- Ecocardiograma
+    transesofágico dentro dos limites da normalidade." [PROPOSTA]).
+[ ] Validar um caso com achado relevante em mais de uma valva.
+[ ] Definir se haverá modelo de ETE pediátrico.
+[ ] FE: Teicholtz nas Medidas e Simpson na Observação (como no ETT) —
+    mantido.
+[x] Assinatura padronizada.
+[x] Strain sem sinal negativo e frases do ETT.
+[x] Não é mais preciso sincronizar à mão com o ETT: regras comuns
+    ficam em 01_REGRAS_COMUNS.
+
+───────────────────────────────────────────────────────────────────
+9. NOVAS DECISÕES DO ETE (registrar aqui)
+───────────────────────────────────────────────────────────────────
+(vazio)
+
+
+███████████████████████████████████████████████████████████████████
+PARTE B — DOCUMENTO MESTRE DO ETE v1.4 (antigo 03_ETE_DOCUMENTO_MESTRE)
+███████████████████████████████████████████████████████████████████
+
+═══════════════════════════════════════════════════════════════════
+DOCUMENTO MESTRE — ECOCARDIOGRAMA TRANSESOFÁGICO 3D
+Versão 1.4.
+═══════════════════════════════════════════════════════════════════
+
+COMO USAR ESTE DOCUMENTO:
+Este documento é INDEPENDENTE do "DOCUMENTO MESTRE — ECOCARDIOGRAMA
+TRANSTORÁCICO". Ele cobre apenas as regras ESPECÍFICAS do
+Ecocardiograma Transesofágico (ETE) — cabeçalho, estrutura da
+Conclusão e regra de paginação. Para tudo o mais (Medidas,
+Descrição, Valvas, Observação, fórmulas de cálculo, rotinas de
+alerta quantitativo, regras de conduta/ambiguidade de ditado,
+casos pediátricos, layout visual/estilo, pipeline técnico de
+geração), este documento REMETE ao Documento Mestre do
+Transtorácico (versão vigente) — as regras são as MESMAS, sem
+exceção, salvo onde este documento disser explicitamente o
+contrário. No início de cada conversa de ETE, suba AMBOS os
+documentos mestres (Transtorácico + este) junto com os demais
+arquivos de referência do projeto.
+
+Caso uma regra COMPARTILHADA (layout de cabeçalho, estilo visual,
+fórmulas etc.) seja alterada em algum dos dois documentos, replicar
+manualmente a mudança no outro.
+
+───────────────────────────────────────────────────────────────────
+0. MÉDICO RESPONSÁVEL / ASSINANTE
+───────────────────────────────────────────────────────────────────
+Usar a identificação definida na CONFIGURAÇÃO DO MÉDICO
+(01_REGRAS_COMUNS, seção 1):
+      [NOME DO MÉDICO]
+      [Especialidade (RQE 000)] · [CRM-UF 0000]
+- Bloco de assinatura: nome centralizado, negrito, tamanho 20; abaixo,
+  especialidade/RQE/CRM (tamanho 18, cor label).
+
+───────────────────────────────────────────────────────────────────
+1. O QUE É IGUAL AO TRANSTORÁCICO (sem alteração)
+───────────────────────────────────────────────────────────────────
+- Layout visual geral: fonte Calibri, cores (#1A1A1A texto, #5B5B5B
+  label, #2D5F7C accent), página Letter, margens 900/1080 DXA.
+- Layout do cabeçalho de dados do paciente (4 linhas), incluindo a
+  ordem de campos vigente no Documento Mestre do Transtorácico
+  (atualmente: Linha 2 = Data de Nascimento | Idade | Data do Exame;
+  Linha 3 = Sexo | Convênio | Indicação; Linha 4 = Peso | Altura |
+  Superfície Corporal) e a regra de tabelas SEM BORDAS VISÍVEIS
+  (cabeçalho de dados do paciente e Medidas).
+- Seção MEDIDAS: mesma disposição em 3 colunas, mesmas larguras
+  (3200/2400/3760 DXA), mesma fonte (18), mesmas referências fixas,
+  mesma regra de tabela única sem bordas, mesmas regras pediátricas
+  e de Z-score condicional.
+- Seção DESCRIÇÃO: mesmo template de 4 blocos/parágrafos (Septo/
+  Parede/Relação septo-parede; Cavidade do VE/Contração segmentar;
+  Aorta/Átrio esquerdo/Relação AO/AE; Átrio direito/Ventrículo
+  direito/Pericárdio), mesma capitalização e espaçamento.
+- Seção VALVAS: mesmo bloco único por valva, mesma regra de escape
+  valvar (só na seção Valvas, não gradua, não entra na Conclusão
+  salvo pedido explícito), mesma regra de PSAP na Observação.
+- Seção OBSERVAÇÃO: mesmas frases padrão de qualidade técnica, mesma
+  regra de capitalização por frase, mesmos campos condicionais
+  (PSAP, Simpson/Strain, Volume AE/SC, disfunção diastólica).
+- Todas as FÓRMULAS DE CÁLCULO (SC, %D, FE Teicholtz, RWT, Massa do
+  VE por Devereux, relação septo/parede, relação AO/AE qualitativa,
+  classificação de geometria do VE com regra de alerta).
+- Todas as ROTINAS DE ALERTA QUANTITATIVO (FE, regurgitação mitral/
+  aórtica/tricúspide, estenose aórtica, volume AE indexado, PSAP/
+  VCI) e a regra de nunca inferir grau sem valor numérico ditado.
+- Todas as REGRAS DE CONDUTA sobre ambiguidade de ditado, conferência
+  de idade/data, padrões de erro fonético conhecidos, confirmação de
+  nomes de pacientes, graduação apenas se dita explicitamente, etc.
+- Regras de CASOS PEDIÁTRICOS (omissão de referências entre
+  parênteses, Z-score condicional, "para a faixa etária", etc.) —
+  aplicam-se também a ETE pediátrico, caso ocorra.
+- Pipeline técnico de geração do documento (.docx → PDF, validação,
+  conversão, conferência visual, entrega) — idêntico ao
+  transtorácico (ver seção 15, GERAÇÃO TÉCNICA, do Documento Mestre do Transtorácico).
+- Bloco de assinatura: mesmo padrão visual (nome centralizado,
+  negrito, tamanho 20; CRM/RQE abaixo, tamanho 18, cor label; sem
+  linha horizontal acima do nome). Assinante: ver seção 0.
+
+1.1 REFERÊNCIAS DAS MEDIDAS (consulta)
+- Para o que este documento e o Documento Mestre do Transtorácico não
+  cobrirem: SIV/PP 07 a 11 mm; DDVE 35 a 56; DSVE 25 a 40; DAO 20 a
+  37; DAE 20 a 40; DDVD 07 a 26; FE Teicholtz >55%; %D >28%; espessura
+  relativa ≤ 0,42; Massa/SC homens <115, mulheres <95 g/m²; Volume
+  AE/SC <34 mL/m²; SC por Mosteller.
+
+1.2 TEMPLATE DO TRANSTORÁCICO
+- O "Documento Mestre do Transtorácico" a que este documento remete é
+  o arquivo 02 deste Projeto.
+
+- Regras do template APLICADAS ao ETE:
+  · Descrição: "Septo do ventrículo esquerdo: …"; "Parede posterior
+    do ventrículo esquerdo: …"; "Relação septo/parede normal de [X]
+    (VN < 1,3)."; "Cavidade do ventrículo esquerdo — Tamanho: [normal
+    / aumento de grau X]; Função: [normal / redução de grau X]."
+    (nunca "tamanho de grau X"); "Contração segmentar do VE:
+    preservada." (ou o achado ditado); "Átrio esquerdo: aumento de
+    grau [X]."; relação AO/AE com valor numérico só se diminuída ou
+    aumentada.
+  · Valvas: em CAIXA ALTA ("Mitral: NORMAL."; "Mitral: ESPESSADA, COM
+    FUSÃO COMISSURAL, INSUFICIENTE."), sem grau.
+  · Observação: "Fração de ejeção pelo método bidimensional (Simpson):
+    [X]%. Volume átrio esquerdo/superfície corporal: [X] ml/m² (normal
+    < 34 ml/m²)."; strain: "Strain longitudinal global do VE: [X]%;
+    valores segmentares apicais: A3C [X]%, A4C [X]%, A2C [X]%." (sem
+    sinal negativo — seção 2.5) + padrão de contração e contração
+    pós-sistólica só se ditados.
+  · Geometria do VE pelo cruzamento Massa/SC × ERP, com alerta ao
+    médico antes de incluir (cortes de Massa/SC: mulheres ≤ 95
+    normal, 96–108 discreto, 109–121 moderado, ≥ 122 importante;
+    homens ≤ 115, 116–131, 132–148, ≥ 149).
+  · Legenda institucional: "LEGENDA: SIV = espessura do septo
+    interventricular; PP = espessura da parede posterior; DDVE/DSVE =
+    diâmetros diastólico/sistólico do VE; DAO = aorta (seio de
+    Valsalva); DAE = diâmetro do átrio esquerdo; DDVD = diâmetro do
+    VD; FE = fração de ejeção; VN = valor normal" + siglas do ETE
+    usadas no laudo (SAM, ERO, AAE, FOP etc.).
+  · FC só se ditada; nunca inventar peso/altura.
+- Pontos em que PREVALECE ESTE documento (ETE) sobre o template:
+  · Assinatura: nome + especialidade/RQE/CRM (seção 0), sem linha horizontal
+    (o template prevê 3 linhas com linha divisória — NÃO adotado até decisão do médico).
+  · Medidas: tabela de 3 colunas (3200/2400/3760 DXA), não 2.
+  · FE: Teicholtz permanece nas Medidas e Simpson vai na
+    Observação, até decisão contrária do médico.
+  · Título com "TRANSESOFÁGICO 3D".
+
+───────────────────────────────────────────────────────────────────
+2. O QUE É DIFERENTE NO ETE
+───────────────────────────────────────────────────────────────────
+
+2.1 CABEÇALHO DO DOCUMENTO
+Título fixo (substitui "RELATÓRIO DE ECOCARDIOGRAMA" do
+transtorácico):
+  "RELATÓRIO DE ECOCARDIOGRAMA TRANSESOFÁGICO 3D"
+(Mesmo estilo visual: centralizado, tamanho 28, cor accent, sem linha
+de identificação do médico abaixo — ver PARTE A, item 2.)
+
+2.2 ESTRUTURA DA CONCLUSÃO — REGRA EXCLUSIVA DO ETE
+Diferente do transtorácico (que usa CAIXA ALTA, um item por linha,
+em qualquer ordem ditada), a Conclusão do ETE segue um FORMATO E
+UMA ESTRUTURA FIXOS:
+
+FORMATO DO TEXTO:
+- SEM CAIXA ALTA — texto em formato de frase normal: primeira letra
+  maiúscula, restante em minúsculas (mesmo padrão de capitalização
+  já usado na seção Observação).
+- Cada parágrafo pode conter MAIS DE UMA FRASE (várias frases/
+  achados relacionados ao mesmo tema, terminadas em ponto final,
+  "na mesma linha" — sem quebrar em novos parágrafos dentro do
+  mesmo tema).
+- Dados quantitativos Doppler quando ditados como parte de um achado
+  valvar (ex.: gradiente médio, área por PHT, medidas de fossa
+  oval/forame oval em mm ou cm) ENTRAM diretamente no texto da
+  Conclusão, incorporados à frase descritiva — EXCEÇÃO: a PSAP
+  (pressão sistólica estimada do ventrículo direito via
+  insuficiência tricúspide) NUNCA entra na Conclusão, mesmo no ETE
+  — continua indo exclusivamente para a Observação, seguindo a
+  mesma regra do transtorácico (confirmado pelo médico).
+
+ESTRUTURA FIXA DE PARÁGRAFOS (ordem obrigatória, salvo indicação
+contrária explícita do médico) — confirmada pelo médico:
+  Parágrafo 1 — ÁTRIO ESQUERDO: diâmetro/volume, presença ou
+    ausência de trombo/contraste espontâneo, incluindo menção ao
+    apêndice atrial esquerdo.
+  Parágrafo 2 — SEPTO INTERATRIAL: integridade, aneurisma de septo
+    (se houver, com medidas de afastamento da fossa oval em relação
+    à linha média), forame oval patente (se houver, com medidas de
+    sobreposição/afastamento das lâminas), teste de microbolhas
+    (contraste salino agitado) se realizado — tudo no MESMO
+    parágrafo, frases separadas por ponto, sem quebra de linha.
+  Parágrafo 3 — VENTRÍCULOS: diâmetros do VE e VD, função sistólica
+    de cada um (VE e VD), no mesmo parágrafo.
+  Parágrafo(s) 4+ — VALVAS: um parágrafo por valva quando houver
+    achado relevante e específico dela (ex.: prótese valvar,
+    graduação de insuficiência/estenose com dados quantitativos);
+    válvulas sem achados relevantes/agrupáveis podem ser reunidas
+    em um único parágrafo (ex.: "Válvulas aórtica, tricúspide e
+    pulmonar de aspecto anatômico normal, sem disfunção.").
+  Parágrafo (penúltimo) — SEPTO INTERVENTRICULAR: integridade.
+  Parágrafo (último) — AORTA TORÁCICA: aorta ascendente, arco
+    aórtico e aorta descendente, com calibre e fluxo (e achados como
+    ectasia, se houver), no mesmo parágrafo.
+
+Esta estrutura é o PADRÃO PARA TODOS OS CASOS DE ETE a partir de
+agora, salvo o médico pedir explicitamente uma ordem diferente para
+um caso específico.
+
+2.2-A PÁGINA 2 — COMPLEMENTAÇÃO + CONCLUSÃO (DEFINITIVO)
+A página 2 passa a ter DUAS seções, nesta ordem:
+  1) Título "COMPLEMENTAÇÃO COM ECOCARDIOGRAMA TRANSESOFÁGICO 3D"
+     (substitui o antigo título "CONCLUSÃO" sobre os parágrafos em
+     prosa). Conteúdo: os parágrafos da ESTRUTURA FIXA da seção 2.2
+     (átrio esquerdo → septo interatrial → ventrículos → valvas →
+     septo interventricular → aorta torácica), com o mesmo formato
+     (frase normal, sem caixa alta, números do Doppler incluídos,
+     PSAP nunca).
+  2) Título "CONCLUSÃO", logo após a Complementação: lista CURTA de
+     diagnósticos, um por linha, iniciando com traço ("- "), em frase
+     normal (sem caixa alta), terminados em ponto, no formato do
+     template do transtorácico: "[Achado] de grau
+     [discreto/moderado/importante]." — só diagnósticos relevantes e
+     já confirmados pelo médico (valvopatias com grau, geometria do
+     VE alterada, aumento de câmaras, disfunção ventricular, strain
+     reduzido, FOP/aneurisma/CIA, trombo, ectasia etc.). Nada de
+     medidas nem descrições normais.
+     Exemplos: "- Prolapso valvar mitral com insuficiência." /
+     "- Insuficiência mitral de grau importante."
+     Outros exemplos: "- Valva mitral com espessamento discreto e
+     fusão comissural, sem estenose." / "- Insuficiência mitral de
+     grau importante." / "- Átrio esquerdo com aumento de grau
+     discreto." / "- Hipertrofia excêntrica do VE de grau discreto."
+     / "- Disfunção sistólica do VE de grau discreto." / "- Strain
+     longitudinal do VE reduzido."
+- A quebra de página forçada passa a ficar antes do título
+  "COMPLEMENTAÇÃO COM ECOCARDIOGRAMA TRANSESOFÁGICO 3D". Complementação,
+  Conclusão, legenda e assinatura ficam todas na página 2.
+- Quando o médico ditar a Conclusão curta, usar exatamente o ditado;
+  quando não ditar, PROPOR a lista a partir dos achados confirmados e
+  pedir conferência ao entregar.
+- Exame totalmente normal: Conclusão curta "- Ecocardiograma
+  transesofágico dentro dos limites da normalidade." [PROPOSTA — a
+  validar no primeiro caso normal].
+
+2.3 REGRA DE PAGINAÇÃO — CONCLUSÃO SEMPRE EM PÁGINA PRÓPRIA
+Diferente do transtorácico (que busca sempre caber em 1 página
+única, inclusive reduzindo espaçamento pré-assinatura quando
+necessário), o ETE ACEITA 2 PÁGINAS quando necessário, com a
+seguinte regra fixa:
+- Página 1: Cabeçalho, Dados do Paciente, Medidas, Descrição,
+  Valvas, Observação — SEM compressão de espaçamento (usar os
+  espaçamentos padrão normais: 160/80 DXA antes/depois dos títulos
+  de seção, 60 DXA entre parágrafos de corpo).
+- QUEBRA DE PÁGINA FORÇADA antes do título "COMPLEMENTAÇÃO COM
+  ECOCARDIOGRAMA TRANSESOFÁGICO 3D" (seção 2.2-A; usar PageBreak do
+  docx-js dentro de um Paragraph próprio).
+- Página 2: COMPLEMENTAÇÃO + CONCLUSÃO curta (seção 2.2-A) +
+  legenda/rodapé + bloco de assinatura (espaçamento pré-assinatura
+  padrão de 900 DXA, SEM necessidade de redução, já que a Conclusão
+  tem página própria).
+- Objetivo: evitar que a Conclusão quebre no meio entre duas
+  páginas. Se a Conclusão couber inteira na página 1 mesmo com a
+  quebra forçada (caso raro, poucos parágrafos curtos), ainda assim
+  aplicar a quebra de página conforme a regra — a página 2 pode
+  ficar apenas parcialmente preenchida, o que é aceitável.
+
+2.4 MODELO — VALVA MITRAL NATIVA COM PROLAPSO / AVALIAÇÃO PARA
+PLASTIA (DEFINITIVO — aprovado pelo médico)
+Parágrafo único da valva mitral na Conclusão, na seguinte ordem
+interna (usar SÓ os itens/números ditados; omitir o que não for
+ditado):
+  (a) Aspecto dos folhetos + etiologia, se ditada (ex.:
+      "espessamento discreto dos folhetos, aparentemente por
+      deficiência fibroelástica").
+  (b) Prolapso: folheto e segmento(s) (nomenclatura de Carpentier,
+      A1–A3/P1–P3), com flail máximo (mm), altura do segmento (mm) e
+      largura do flail pela reconstrução tridimensional (mm).
+  (c) Medidas anatômicas do anel e dos folhetos: diâmetro
+      intercomissural, diâmetro anteroposterior do anel, folheto
+      anterior, folheto posterior, relação folhetos/anel e distância
+      do ponto de coaptação ao septo.
+  (d) Insuficiência mitral: grau (SÓ se ditado) + característica do
+      jato (único/múltiplos, central/excêntrico) + VC/ERO se
+      ditados.
+  (e) Frase de conclusão sobre risco de SAM e favorabilidade à
+      plastia, conforme ditado.
+Texto modelo:
+  "Valva mitral com [espessamento discreto dos folhetos],
+  [etiologia, se ditada], e prolapso do folheto [anterior/posterior]
+  (segmento [X]), com flail máximo de [X] mm, altura do segmento
+  de [X] mm e largura do flail de [X] mm pela reconstrução
+  tridimensional. Diâmetro intercomissural de [X] mm, diâmetro
+  anteroposterior do anel de [X] mm, folheto anterior de [X] mm e
+  folheto posterior de [X] mm (relação folhetos/anel de [X]), com
+  distância do ponto de coaptação ao septo de [X] mm. Insuficiência
+  mitral de grau [discreto/moderado/importante], com jato
+  [excêntrico/central] [único/múltiplos]. [Frase sobre risco de SAM
+  e plastia, conforme ditado.]"
+Regras associadas:
+- Seção VALVAS (sem grau, CAIXA ALTA — seção 1.2): "ESPESSADA, COM
+  PROLAPSO DO FOLHETO [X] (SEGMENTO [X]), INSUFICIENTE."
+- O parágrafo-modelo acima vai na COMPLEMENTAÇÃO (seção 2.2-A).
+- Termo "flail": o ditado por voz costuma sair como "fleio" — erro
+  fonético conhecido; grafar "flail".
+- Relação folhetos/anel = (folheto anterior + folheto posterior) ÷
+  diâmetro anteroposterior do anel — conferir a conta com o valor
+  ditado.
+- Critérios clássicos de risco de SAM (apenas ALERTA, nunca alterar
+  a conclusão ditada): distância coaptação–septo < 25 mm, relação
+  folheto anterior/posterior < 1,3, altura do folheto posterior
+  > 15 mm. Se algum critério estiver presente e o médico ditar
+  "baixo risco", apontar na lista de pendências e manter o que o
+  médico confirmar.
+- Incluir "SAM = movimento anterior sistólico da valva mitral" na
+  legenda quando o termo for usado.
+- Volume do AE indexado vai na Observação, com a frase do template
+  (seção 1.2): "Volume átrio esquerdo/superfície corporal: [X] ml/m²
+  (normal < 34 ml/m²)."
+
+2.5 STRAIN LONGITUDINAL GLOBAL — REGRA FIXA (DEFINITIVO)
+- Valores de strain SEMPRE SEM SINAL NEGATIVO (ex.: "18,0%", nunca
+  "-18,0%"), tanto no strain global quanto em segmentos ou cortes
+  apicais, se citados. Vale para TODOS os laudos (igual ao
+  Documento Mestre do Transtorácico).
+- Local: Observação, após a frase do Simpson. Frase padrão do
+  template (seção 1.2): "Strain longitudinal global do VE: [X]%;
+  valores segmentares apicais: A3C [X]%, A4C [X]%, A2C [X]%."
+- Conclusão curta: "Strain longitudinal do VE normal." ou "Strain
+  longitudinal do VE reduzido."
+- Strain com insuficiência valvar significativa (IM importante, que
+  tende a superestimar a função): acrescentar, a critério do médico,
+  logo após a frase do strain: "Seria esperado um valor de strain
+  aumentado; por se encontrar limítrofe, considera-se que o strain
+  está diminuído para o quadro de insuficiência mitral importante."
+  (redação DEFINITIVA).
+- Referência para alerta: normal ≈ 20%; abaixo de 18% = limítrofe/
+  reduzido (nunca classificar sem o médico confirmar).
+
+2.6 MODELO — VALVA MITRAL COM FUSÃO COMISSURAL E IM COM MÚLTIPLOS
+JATOS
+- Conclusão: "Valva mitral com [espessamento dos folhetos] e
+  fusão comissural, [sem estenose], com insuficiência de grau
+  [X], com [N] jatos de refluxo [central/excêntrico] (ERO total de [X]
+  cm² e volume regurgitante total de [X] mL, pela soma dos
+  jatos)."
+- Valvas: "ESPESSADA, COM FUSÃO COMISSURAL, INSUFICIENTE."
+- O parágrafo acima vai na COMPLEMENTAÇÃO (seção 2.2-A).
+- Múltiplos jatos: SOMAR ERO e volume regurgitante de cada jato
+  antes de graduar (ASE: importante se ERO ≥ 0,40 cm² e/ou volume
+  regurgitante ≥ 60 mL). Ao ler o relatório do aparelho (PISA),
+  perguntar se há mais de um jato antes de graduar.
+- Fusão comissural: sempre perguntar sobre estenose (gradiente
+  médio/área); P½t implausível no relatório do aparelho
+  (valor muito baixo) = artefato, desconsiderar.
+- Hipertrofia excêntrica (massa/SC acima da referência + espessura
+  relativa ≤ 0,42): na Descrição, "Geometria do ventrículo esquerdo:
+  hipertrofia excêntrica." (mesmo parágrafo da Cavidade do VE); na
+  Complementação, no parágrafo dos Ventrículos; e na Conclusão curta,
+  "Hipertrofia excêntrica do VE de grau [X]."
+
+───────────────────────────────────────────────────────────────────
+3. IMPLEMENTAÇÃO TÉCNICA (docx-js) — PARTICULARIDADES DO ETE
+───────────────────────────────────────────────────────────────────
+- Importar `PageBreak` da biblioteca docx, além dos imports usuais.
+- Inserir a quebra assim, imediatamente antes de sectionTitle
+  ('COMPLEMENTAÇÃO COM ECOCARDIOGRAMA TRANSESOFÁGICO 3D') (seção
+  2.2-A):
+    new Paragraph({ children: [new PageBreak()] }),
+- Função conclusionParagraph (parágrafos da Conclusão): usar
+  spacing: { after: 60 }, sem caixa alta, size 22 — igual à função
+  bodyParagraph usada nas demais seções (não precisa de função
+  distinta, mas o texto passado a ela já deve vir em formato de
+  frase normal, nunca em .toUpperCase()).
+- Demais funções auxiliares (labelValueCell, measureCell,
+  sectionTitle, bodyParagraph, NO_BORDERS) são as MESMAS do script
+  de referência do transtorácico.
+- Script: um build.js genérico + um arquivo de dados por caso, com
+  campos complementacao[] e conclusao[] (conclusaoDash: true). Os
+  arquivos do ambiente de trabalho NÃO persistem entre sessões — se
+  não forem encontrados, recriar o script a partir das regras deste
+  documento. Nunca usar o nome do paciente no nome do script.
+- Nome do arquivo: Laudo_ETE3D_<LOCAL>_Nome_SobrenomeDDMMAAAA_DD-MM-AAAA.pdf
+  (nascimento colado ao sobrenome; data do exame com traços; sem
+  acentos).
+
+───────────────────────────────────────────────────────────────────
+4. PENDÊNCIAS E PRÓXIMOS PASSOS
+───────────────────────────────────────────────────────────────────
+[ ] Validar a estrutura fixa de Conclusão em um caso de ETE SEM
+    prótese valvar e SEM forame oval/aneurisma de septo (caso mais
+    simples, todos os parágrafos "normais") — ainda não testado.
+[ ] Validar caso de ETE com achado relevante em MAIS DE UMA valva
+    simultaneamente, para confirmar critério de quando agrupar vs.
+    separar parágrafos de válvulas.
+[ ] Avaliar se o ETE também precisa de um template para casos
+    pediátricos (uso menos frequente, mas não descartado).
+[ ] Manter este documento sincronizado manualmente com o Documento
+    Mestre do Transtorácico sempre que uma regra COMPARTILHADA for
+    alterada em qualquer um dos dois (ver seção 1).
+[x] Subir o Documento Mestre do Transtorácico para este projeto
+    (seção 1.2).
+[ ] Decidir assinatura (padrão ETE atual × 3 linhas com linha
+    divisória do template) e FE (Teicholtz × Simpson nas Medidas).
+[ ] Replicar no Documento Mestre do Transtorácico a regra do strain
+    sem sinal negativo (seção 2.5).
+
+───────────────────────────────────────────────────────────────────
+FIM DO DOCUMENTO MESTRE — ECOCARDIOGRAMA TRANSESOFÁGICO 3D
+(versão 1.4)
+───────────────────────────────────────────────────────────────────

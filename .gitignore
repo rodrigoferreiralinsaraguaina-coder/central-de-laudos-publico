@@ -1,0 +1,50 @@
+# ===== Segredos =====
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.crt
+
+# ===== Seus dados (NUNCA versionar) =====
+# Os CSVs de config/ e consultorio/ que vêm no repositório são modelos
+# em branco. Depois de clonar, rode uma vez (veja o README):
+#   git update-index --skip-worktree config/faturamento.csv config/locais.csv config/valores.csv config/recebimentos.csv config/planilha-relatorio.csv consultorio/agenda.csv consultorio/gastos.csv consultorio/repasses.csv consultorio/extratos.csv
+/CONFIGURACAO.md
+/historico/*
+!/historico/LEIA-ME.txt
+/faturamento/*
+!/faturamento/LEIA-ME.txt
+/paineis/*
+!/paineis/LEIA-ME.txt
+**/Laudos*/
+*.pdf
+*.docx
+*.doc
+*.xls
+*.xlsx
+*.dcm
+*.dicom
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mp3
+*.m4a
+*.wav
+*.ogg
+*.opus
+
+# ===== Ferramentas e temporários =====
+.claude/
+CLAUDE.md
+logs/
+*.log
+~$*
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini

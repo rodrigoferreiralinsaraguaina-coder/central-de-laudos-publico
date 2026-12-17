@@ -1,0 +1,3 @@
+EXEMPLO FICTÍCIO — todos os dados desta pasta foram inventados.
+Nenhum paciente, profissional, local ou valor é real.
+Abra com app\abrir-demonstracao.bat (porta 8766).

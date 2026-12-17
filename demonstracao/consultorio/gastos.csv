@@ -1,0 +1,3 @@
+﻿"id";"data";"categoria";"descricao";"valor";"forma_pagamento";"situacao";"recorrente";"observacao"
+"exg01";"05/12/2026";"Aluguel";"Aluguel da sala (EXEMPLO FICTÍCIO)";"1000,00";"Pix";"pago";"mensal";""
+"exg02";"15/12/2026";"Software/Sistemas";"Assinatura de sistema (EXEMPLO FICTÍCIO)";"100,00";"Cartão de crédito";"a pagar";"mensal";""

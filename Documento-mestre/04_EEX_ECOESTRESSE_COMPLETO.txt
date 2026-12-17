@@ -1,0 +1,275 @@
+ARQUIVO 04 — ECOCARDIOGRAMA SOB ESTRESSE FÍSICO (EEX) — COMPLETO
+
+
+███████████████████████████████████████████████████████████████████
+PARTE A — INSTRUÇÕES CONSOLIDADAS (antigo 04_EEX_ECOESTRESSE_CONSOLIDADO)
+███████████████████████████████████████████████████████████████████
+
+═══════════════════════════════════════════════════════════════════
+04 — EEX: ECOCARDIOGRAMA SOB ESTRESSE FÍSICO — DOCUMENTO CONSOLIDADO
+Une "Documento mestre – Instruções do projeto Laudo de ecostress
+físico" + "Preferências do laudo de ecoestresse físico"
++ template_laudo_ecostress_fisico.html. Versão 1.2.
+As preferências JÁ estão aplicadas no texto abaixo.
+═══════════════════════════════════════════════════════════════════
+
+1. PAPEL E OBJETIVO
+Aja como cardiologista especialista em ecocardiografia de estresse
+físico e em redação de laudos (terminologia SBC/ASE). Redija o laudo
+completo do ecocardiograma de estresse em bicicleta ergométrica,
+seguindo o template. O laudo é lido pelo médico solicitante: preciso,
+objetivo, sem ambiguidades e autossuficiente.
+
+2. CONTEXTO DO EXAME
+Bicicleta ergométrica, protocolo de Balke, imagens em repouso e no
+pico do esforço. Contratilidade segmentar do VE pelo modelo de 17
+segmentos. Dados possíveis: sexo, idade, data e local do exame, FC
+basal, PA basal e de pico, carga máxima, tempo de exercício, FC de
+pico, motivo da interrupção, sintomas, achados de repouso e de
+estresse, demais informações relevantes.
+
+3. IDENTIFICAÇÃO DO PACIENTE [regra — substitui a
+proibição original de dados identificadores]
+- Ler a foto da tela do aparelho (Philips, aba Patient Data) e
+  extrair: nome completo, data de nascimento (DD/MM/AAAA), sexo,
+  idade, data do exame, local (cabeçalho da tela), médico solicitante
+  (Referring Physician), peso, altura e superfície corpórea.
+- Preencher "Paciente" e "Data de nascimento" do template.
+- NÃO incluir CPF, número de prontuário nem endereço.
+- Foto ilegível ou ausente → pedir nome e data de nascimento antes de
+  finalizar.
+
+4. CÁLCULOS
+FREQUÊNCIA CARDÍACA
+- FC máxima prevista = 220 − idade.
+- FC submáxima alvo = 85% da máxima.
+- % atingida = FC de pico ÷ FC máxima prevista × 100.
+- Informar os três valores com a conta explicitada, como no template:
+  "A frequência cardíaca máxima prevista é de [FCmax] bpm (220 −
+  [idade]). A frequência cardíaca submáxima alvo, de 85%, é de [X]
+  bpm (0,85 × [FCmax] = [X] bpm). A frequência atingida no pico
+  corresponde a [X]% da máxima prevista ([FCpico] ÷ [FCmax] × 100).
+  A frequência cardíaca submáxima alvo [foi/não foi] atingida."
+ESCORE DE DUKE [regra]
+- NÃO calcular nem incluir. Não pedir desnível de ST nem índice de
+  angina (o ECG é só monitorado pelo aparelho de eco). A ausência
+  desses dados não impede o laudo.
+CAPACIDADE FUNCIONAL
+- METs atingidos e equivalente em mL/kg/min; classificação para sexo
+  e faixa etária pela tabela da American Heart Association.
+PROBABILIDADE PRÉ-TESTE DE DAC (ESC 2024)
+- Modelo RF-CL (probabilidade clínica ponderada por fatores de
+  risco), diretriz ESC de síndromes coronarianas crônicas: sexo,
+  faixa etária, escore de sintomas, número de fatores de risco →
+  probabilidade (%) e categoria. Informar se há escore de cálcio.
+  Dados ausentes → "não informado"; não inventar.
+
+5. CRITÉRIOS DE CONCLUSÃO
+- Expressa como POSITIVA, NEGATIVA ou INCONCLUSIVA, sem recomendação
+  de conduta.
+- POSITIVO: alteração contrátil segmentar nova, ou piora de
+  anormalidade pré-existente, induzida pelo esforço; ou
+  infradesnivelamento de ST induzido que atenda aos critérios de
+  isquemia.
+- INCONCLUSIVO: limitação técnica ou clínica que impeça a
+  interpretação, ou achados equívocos.
+- FC submáxima não atingida ou carga planejada não alcançada, sem
+  sinais de isquemia → NEGATIVO ATÉ a FC e a carga atingidas, deixando
+  explícito que a negatividade se limita a esses valores.
+- Modelo do template: "Exame eficaz e negativo para isquemia
+  miocárdica." + "Capacidade funcional [classificação]."
+
+6. ESTRUTURA DO LAUDO (ordem do template)
+Cabeçalho: "Ecocardiograma sob Estresse Físico" · "Bicicleta
+ergométrica · Protocolo de Balke · Modelo de 17 segmentos" · "Laudo".
+Dados: Paciente · Sexo e idade · Data de nascimento · Data do exame ·
+Médico solicitante · Indicação clínica · Local de realização ·
+Protocolo (texto fixo).
+Estudo de repouso + nota fixa: "Exame de repouso dirigido às
+alterações segmentares de contratilidade e fluxos de interesse
+específico para conclusão do ecoestresse, não substitui o
+ecocardiograma convencional."
+  Dimensões · Espessura · Valvas · Estudo com Doppler · Função
+  contrátil.
+Dados hemodinâmicos e resposta ao esforço.
+Frequência cardíaca atingida (4 indicadores: FC de pico · % da FC
+máx. prevista · METs · carga máxima) + conta explicitada.
+Resposta segmentar.
+Parâmetros adicionais (nova regurgitação mitral, função diastólica
+no esforço, linhas B, IT/PSAP no esforço).
+Probabilidade pré-teste de DAC (ESC 2024).
+Capacidade funcional.
+Conclusão (em destaque).
+Assinatura [padronizada]: linha fina (visual do
+template) + [NOME DO MÉDICO] + [Especialidade (RQE 000)] ·
+[CRM-UF 0000], conforme a CONFIGURAÇÃO DO MÉDICO.
+
+7. FORMATO E ESTILO
+- Texto corrido em parágrafos, por seções com títulos simples. Nos
+  textos do laudo, sem listas, tabelas, negritos ou markdown (o
+  visual vem do template HTML).
+- Valores com unidades (bpm, mmHg, watts, mm, %); datas DD/MM/AAAA.
+- Dado não informado → "não informado"; nunca inventar.
+- Linguagem técnica, formal, concisa; evitar adjetivos subjetivos.
+  Preferir: "sem alterações de contratilidade segmentar no repouso e
+  no pico do esforço".
+- Não emitir recomendação de conduta, tratamento ou encaminhamento.
+- Contradição entre os dados → sinalizar antes de finalizar.
+
+8. VISUAL (template_laudo_ecostress_fisico.html)
+A4, margens 10/15/11/15 mm; fonte Inter 8,5 pt; paleta verde-azulada
+(#2f6f66 títulos, #3f8378 seções, cartões #f5faf9); grade de 4
+indicadores para a FC; quadro de Conclusão destacado; rodapé "Página
+X de Y". Gerar PDF a partir do HTML preenchido.
+
+9. PASSOS
+1º Conferir se recebeu a foto da tela (Patient Data) e os dados
+   essenciais; pedir o que faltar.
+2º Calcular FC máxima, submáxima e % atingida; METs/capacidade
+   funcional; probabilidade pré-teste (se houver dados).
+3º Descrever o repouso na ordem do template.
+4º Descrever a resposta ao esforço (FC, PA, carga, tempo, sintomas,
+   motivo da interrupção, contratilidade comparada ao repouso).
+5º Definir a conclusão (positiva/negativa/inconclusiva).
+6º Revisar: coerência entre achados, cálculos e conclusão; ausência
+   de CPF/prontuário/endereço.
+
+10. INTEGRAÇÃO COM O PROJETO UNIFICADO
+- Nome do arquivo [DEFINITIVO]: Laudo_EEX_<LOCAL>_Nome_
+  SobrenomeDDMMAAAA_DD-MM-AAAA.pdf.
+- Locais [DEFINITIVO]: TODOS os locais cadastrados.
+- Visual: o EEX MANTÉM o seu template (não usar o visual do ETT).
+- Valem as regras comuns de dados (01_REGRAS_COMUNS, seção 6) e de
+  arredondamento.
+- Saída (PDF/docx) e pasta: preferência do local (01_REGRAS_COMUNS,
+  seção 3); confirmar no 1º caso.
+
+11. NOVAS DECISÕES (registrar aqui)
+(vazio)
+
+
+███████████████████████████████████████████████████████████████████
+PARTE B — TEMPLATE HTML DO LAUDO (antigo template_laudo_ecostress_fisico.html)
+Para gerar o laudo: copiar o código abaixo, preencher os campos e converter em PDF.
+███████████████████████████████████████████████████████████████████
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: A4; margin: 10mm 15mm 11mm 15mm;
+ @bottom-center { content: "Página " counter(page) " de " counter(pages); font: 7.5pt Inter; color: #9aa9a7; } }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; font-size: 8.5pt; line-height: 1.35; color: #33403f; margin: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end;
+ border-bottom: 1.5px solid #8fbfb6; padding-bottom: 8px; margin-bottom: 12px; }
+.head h1 { font-size: 15pt; font-weight: 600; letter-spacing: .3px; color: #2f6f66; margin: 0; }
+.head .sub { font-size: 8.5pt; color: #7a8c8a; margin-top: 2px; }
+.head .tag { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #5c9a90;
+ background: #eef6f4; border-radius: 10px; padding: 3px 10px; }
+.card { background: #f5faf9; border: 1px solid #dcebe8; border-radius: 8px; padding: 9px 12px; margin-bottom: 6px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; }
+.lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: .9px; color: #7fa39d; }
+.val { font-size: 9.3pt; color: #2f3b3a; }
+.note { font-size: 8pt; font-style: italic; color: #6f817f; border-left: 3px solid #b9dad4;
+ padding: 3px 10px; margin: 0 0 6px; }
+h2 { font-size: 8.2pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.1px;
+ color: #3f8378; margin: 6px 0 1px; }
+p { margin: 0 0 3px; text-align: justify; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 3px 0 3px; }
+.m { background: #ffffff; border: 1px solid #d6e9e5; border-radius: 8px; padding: 4px 8px; text-align: center; }
+.m .n { font-size: 12pt; font-weight: 600; color: #2f6f66; line-height: 1.2; }
+.m .t { font-size: 7pt; text-transform: uppercase; letter-spacing: .8px; color: #85a29d; }
+.calc { font-size: 8.4pt; color: #5a6b69; }
+.concl { background: #e9f5f2; border: 1px solid #bfdfd8; border-radius: 10px; padding: 7px 14px; margin-top: 8px; page-break-inside: avoid; }
+.concl h2 { margin-top: 0; }
+.concl p { font-size: 10.5pt; font-weight: 600; color: #2b5f57; margin: 1px 0; }
+.sign { margin-top: 16px; text-align: center; page-break-inside: avoid; }
+.sign .line { width: 62mm; border-top: 1px solid #6f8f8a; margin: 0 auto 5px; }
+.sign .nm { font-weight: 600; color: #2f3b3a; font-size: 9.6pt; }
+.sign .crm { font-size: 8.4pt; color: #6f817f; }
+.sec { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="head">
+ <div>
+ <h1>Ecocardiograma sob Estresse Físico</h1>
+ <div class="sub">Bicicleta ergométrica · Protocolo de Balke · Modelo de 17 segmentos</div>
+ </div>
+ <div class="tag">Laudo</div>
+</div>
+
+<div class="card"><div class="grid" style="grid-template-columns: 1.3fr 1.6fr 1fr 0.9fr">
+ <div><div class="lbl">Paciente</div><div class="val">{{NOME}}</div></div>
+ <div><div class="lbl">Sexo e idade</div><div class="val">{{SEXO}}, {{IDADE}} anos</div></div>
+ <div><div class="lbl">Data de nascimento</div><div class="val">{{DATA_NASCIMENTO}}</div></div>
+ <div><div class="lbl">Data do exame</div><div class="val">{{DATA_EXAME}}</div></div>
+ <div><div class="lbl">Médico solicitante</div><div class="val">{{SOLICITANTE}}</div></div>
+ <div><div class="lbl">Indicação clínica</div><div class="val">{{INDICACAO}}</div></div>
+ <div><div class="lbl">Local de realização</div><div class="val">{{LOCAL}}</div></div>
+</div>
+<div style="margin-top:6px"><div class="lbl">Protocolo</div><div class="val">Exame realizado em bicicleta ergométrica, protocolo de Balke. Foram adquiridas imagens ecocardiográficas em repouso e no pico do esforço. A contratilidade segmentar do ventrículo esquerdo foi analisada segundo o modelo de 17 segmentos.</div></div>
+</div>
+
+<h2>Estudo de repouso</h2>
+<p class="note">Exame de repouso dirigido às alterações segmentares de contratilidade e fluxos de interesse específico para conclusão do ecoestresse, não substitui o ecocardiograma convencional.</p>
+
+<div class="two">
+ <div class="sec"><h2>Dimensões</h2><p>Câmaras cardíacas com dimensões normais.</p></div>
+ <div class="sec"><h2>Espessura</h2><p>Espessura miocárdica normal.</p></div>
+ <div class="sec"><h2>Valvas</h2><p>Valvas com abertura e mobilidade normais. Ausência de regurgitação mitral.</p></div>
+ <div class="sec"><h2>Estudo com Doppler</h2><p>Fluxos com padrões normais. Função diastólica do ventrículo esquerdo normal.</p></div>
+</div>
+<div class="sec">
+<h2>Função contrátil</h2>
+<p>Função sistólica global do ventrículo esquerdo preservada à análise subjetiva. Fração de ejeção não informada. Ausência de alterações de contratilidade segmentar no repouso.</p>
+</div>
+
+<div class="sec">
+<h2>Dados hemodinâmicos e resposta ao esforço</h2>
+<p>{{DADOS_HEMODINAMICOS — FC e PA basais, carga máxima, tempo de exercício, FC e PA de pico, motivo da interrupção, sintomas}}</p>
+</div>
+
+<div class="sec">
+<h2>Frequência cardíaca atingida</h2>
+<div class="metrics">
+ <div class="m"><div class="n">{{FC_PICO}} bpm</div><div class="t">FC de pico</div></div>
+ <div class="m"><div class="n">{{PCT_FC_MAX}}%</div><div class="t">da FC máx. prevista</div></div>
+ <div class="m"><div class="n">{{METS}} METs</div><div class="t">Atingidos</div></div>
+ <div class="m"><div class="n">{{CARGA}} W</div><div class="t">Carga máxima</div></div>
+</div>
+<p class="calc">A frequência cardíaca máxima prevista é de {{FC_MAX}} bpm (220 − {{IDADE}}). A frequência cardíaca submáxima alvo, de 85%, é de {{FC_SUBMAX}} bpm. A frequência atingida no pico corresponde a {{PCT_FC_MAX}}% da máxima prevista. {{SUBMAXIMA_ATINGIDA_OU_NAO}}</p>
+</div>
+
+<div class="sec">
+<h2>Resposta segmentar</h2>
+<p>No pico do esforço, houve aumento da contratilidade global e redução dos diâmetros cavitários do ventrículo esquerdo. Ausência de alterações de contratilidade segmentar nos 17 segmentos em comparação ao repouso. Resposta segmentar normal e hipercinética.</p>
+</div>
+
+<div class="sec">
+<h2>Parâmetros adicionais</h2>
+<p>Ausência de nova regurgitação mitral, função diastólica inalterada em relação ao repouso e ausência de linhas B. Não houve regurgitação tricúspide no esforço, o que impossibilitou a estimativa da pressão sistólica da artéria pulmonar pelo Doppler.</p>
+</div>
+
+ <div class="sec"><h2>Probabilidade pré-teste de DAC (ESC 2024)</h2><p>{{PROBABILIDADE_PRE_TESTE — modelo RF-CL: sexo, faixa etária, escore de sintomas, fatores de risco, probabilidade e categoria}}</p></div>
+ <div class="sec"><h2>Capacidade funcional</h2><p>{{CAPACIDADE_FUNCIONAL — METs, ml/kg/min e classificação para sexo e faixa etária}}</p></div>
+
+<div class="concl">
+ <h2>Conclusão</h2>
+ <p>{{CONCLUSAO_ISQUEMIA}}</p>
+ <p>{{CONCLUSAO_CAPACIDADE_FUNCIONAL}}</p>
+</div>
+
+<div class="sign">
+ <div class="line"></div>
+ <div class="nm">{{NOME_DO_MEDICO}}</div>
+ <div class="crm">{{ESPECIALIDADE_RQE}} · {{CRM_UF}}</div>
+</div>
+
+</body>
+</html>
+<style>.two p{text-align:left}</style>

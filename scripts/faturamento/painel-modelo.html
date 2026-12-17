@@ -1,0 +1,261 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel financeiro</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834;
+  --good: #006300; --critical: #d03b3b; --warn-bg: #fff3b0; --warn-ink: #5c4500;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --good: #0ca30c; --critical: #e66767; --warn-bg: #4a3b00; --warn-ink: #ffe9a3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --good: #0ca30c; --critical: #e66767; --warn-bg: #4a3b00; --warn-ink: #ffe9a3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; } .sub { color: var(--ink-2); font-size: 13px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .k { color: var(--ink-2); font-size: 12px; } .tile .v { font-size: 22px; font-weight: 600; margin-top: 2px; } .tile .n { color: var(--muted); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.grid2 .card { margin-bottom: 0; } .grid2 + .card, .grid2 + .grid2 { margin-top: 16px; }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; }
+td.v, th.v { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 600; border-top: 1px solid var(--axis); }
+.neg { color: var(--critical); } .pos { color: var(--good); }
+.sv { background: var(--warn-bg); color: var(--warn-ink); border-radius: 4px; padding: 0 4px; }
+.vazio { color: var(--muted); font-style: italic; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg.ch { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink-2); font-size: 11px; } svg .lbl { fill: var(--ink); font-size: 12px; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px; padding: 6px 8px; border-radius: 6px; display: none; z-index: 10; max-width: 280px; }
+.nota { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Painel financeiro</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <label class="sub">Competência <select id="selComp"></select></label>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Previsto x pago por local</h2>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Previsto</span><span><i style="background:var(--s2)"></i>Pago</span></div>
+      <div id="chLocal"></div>
+    </section>
+    <section class="card">
+      <h2>Comparação com competências anteriores</h2>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Previsto</span><span><i style="background:var(--s2)"></i>Pago</span></div>
+      <div id="chComp"></div>
+    </section>
+  </div>
+
+  <section class="card"><h2>Por local</h2><div class="tw" id="tbLocal"></div></section>
+  <section class="card"><h2>Por convênio</h2><div class="tw" id="tbConv"></div></section>
+
+  <div class="grid2">
+    <section class="card"><h2>Motivos de glosa mais frequentes</h2><div class="tw" id="tbMot"></div></section>
+    <section class="card"><h2>Recursos</h2><div class="tw" id="tbRec"></div></section>
+  </div>
+
+  <div class="grid2">
+    <section class="card"><h2>Não pagos</h2><div class="tw" id="tbNP"></div></section>
+    <section class="card"><h2>Pagamentos atrasados</h2><div class="tw" id="tbAtr"></div></section>
+  </div>
+
+  <section class="card"><h2>Competências</h2><div class="tw" id="tbHist"></div></section>
+  <section class="card"><h2>Laudos sem valor previsto</h2><div class="tw" id="tbSV"></div></section>
+  <p class="nota">Somente dados do histórico da Central. Nada é estimado: laudo sem valor previsto aparece como “sem valor” e não entra nas somas. Exames identificados por data, nº do atendimento e exame.</p>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*__DADOS__*/null;
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = v => v == null ? '<span class="sv">sem valor</span>' : brl.format(v);
+const moneyTxt = v => v == null ? 'sem valor' : brl.format(v);
+const signed = v => v == null ? money(v) : `<span class="${v < 0 ? 'neg' : v > 0 ? 'pos' : ''}">${brl.format(v)}</span>`;
+const key = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+const fmtComp = c => c ? c.slice(5) + '/' + c.slice(0, 4) : '—';
+const sum = (xs, f) => xs.reduce((a, x) => a + (f(x) ?? 0), 0);
+
+const linhas = D.linhas || [];
+const comps = [...new Set(linhas.map(l => l.competencia).filter(Boolean))].sort();
+
+function agg(xs) {
+  const comValor = xs.filter(x => x.previsto != null);
+  const previsto = sum(comValor, x => x.previsto), pago = sum(xs, x => x.pago), glosado = sum(xs, x => x.glosado);
+  return { n: xs.length, semValor: xs.length - comValor.length, previsto, pago, dif: pago - previsto, glosado,
+    taxa: previsto > 0 ? glosado / previsto : null,
+    naoPago: sum(xs.filter(x => key(x.situacao) === 'nao pago'), x => x.previsto),
+    aguardando: xs.filter(x => key(x.situacao) === 'aguardando' || !x.situacao).length };
+}
+function groupBy(xs, f) { const m = new Map(); xs.forEach(x => { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return m; }
+
+function table(cols, rows, totalRow) {
+  if (!rows.length) return '<p class="vazio">Nada para mostrar.</p>';
+  const th = cols.map(c => `<th class="${c.v ? 'v' : ''}">${c.t}</th>`).join('');
+  const tr = r => `<tr${r === totalRow ? ' class="total"' : ''}>` + cols.map(c => `<td class="${c.v ? 'v' : ''}">${c.f(r)}</td>`).join('') + '</tr>';
+  return `<table><thead><tr>${th}</tr></thead><tbody>${rows.map(tr).join('')}${totalRow ? tr(totalRow) : ''}</tbody></table>`;
+}
+const colsAgg = first => [
+  { t: first, f: r => esc(r.nome) },
+  { t: 'Laudos', v: 1, f: r => r.n + (r.semValor ? ` <span class="sv">${r.semValor} sem valor</span>` : '') },
+  { t: 'Previsto', v: 1, f: r => money(r.previsto) },
+  { t: 'Pago', v: 1, f: r => money(r.pago) },
+  { t: 'Diferença', v: 1, f: r => signed(r.dif) },
+  { t: 'Glosado', v: 1, f: r => money(r.glosado) },
+  { t: 'Taxa de glosa', v: 1, f: r => r.taxa == null ? '—' : pct.format(r.taxa) },
+  { t: 'Não pago', v: 1, f: r => money(r.naoPago) },
+];
+
+// ---------- gráficos (SVG, sem bibliotecas) ----------
+const tip = $('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+const NS = 'http://www.w3.org/2000/svg';
+function nice(max) { if (max <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(max))); const f = max / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+const short = v => v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : v.toLocaleString('pt-BR');
+
+// barras horizontais agrupadas (previsto/pago) por categoria
+function hbars(el, rows) {
+  if (!rows.length) { el.innerHTML = '<p class="vazio">Nada para mostrar.</p>'; return; }
+  const W = Math.max(280, el.clientWidth || 480), L = 96, R = 16, bar = 10, gap = 2, rowH = bar * 2 + gap + 16, top = 4;
+  const H = top + rows.length * rowH + 22, max = nice(Math.max(...rows.map(r => Math.max(r.previsto, r.pago))));
+  const x = v => L + (W - L - R) * (v / max);
+  let s = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Previsto e pago por local">`;
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4, xx = x(v); s += `<line x1="${xx}" x2="${xx}" y1="${top}" y2="${H - 20}" stroke="var(--grid)"/><text x="${xx}" y="${H - 6}" text-anchor="middle">${short(v)}</text>`; }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + 4;
+    s += `<text class="lbl" x="${L - 8}" y="${y + bar + 2}" text-anchor="end">${esc(r.nome)}</text>`;
+    [['previsto', 'var(--s1)', 'Previsto'], ['pago', 'var(--s2)', 'Pago']].forEach(([k, c, t], j) => {
+      const w = Math.max(0, x(r[k]) - L), yy = y + j * (bar + gap);
+      s += `<path d="${w > 4 ? `M${L},${yy}h${w - 4}a4,4 0 0 1 4,4v${bar - 8}a4,4 0 0 1 -4,4h-${w - 4}z` : `M${L},${yy}h${w}v${bar}h-${w}z`}" fill="${c}"/>`;
+      s += `<rect x="${L}" y="${yy - 1}" width="${W - L - R}" height="${bar + 2}" fill="transparent" data-tip="<b>${esc(r.nome)}</b><br>${t}: ${moneyTxt(r[k])}${r.semValor && k === 'previsto' ? `<br>${r.semValor} laudo(s) sem valor (fora da soma)` : ''}"/>`;
+    });
+  });
+  s += `<line x1="${L}" x2="${L}" y1="${top}" y2="${H - 20}" stroke="var(--axis)"/></svg>`;
+  el.innerHTML = s;
+}
+// colunas agrupadas por competência
+function vbars(el, rows, atual) {
+  if (!rows.length) { el.innerHTML = '<p class="vazio">Nada para mostrar.</p>'; return; }
+  const W = Math.max(280, el.clientWidth || 480), L = 52, R = 8, T = 8, B = 26, H = 220, max = nice(Math.max(...rows.map(r => Math.max(r.previsto, r.pago))));
+  const slot = (W - L - R) / rows.length, bw = Math.min(22, (slot - 10) / 2), y = v => T + (H - T - B) * (1 - v / max);
+  let s = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Previsto e pago por competência">`;
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${short(v)}</text>`; }
+  rows.forEach((r, i) => {
+    const cx = L + slot * i + slot / 2;
+    [['previsto', 'var(--s1)', 'Previsto'], ['pago', 'var(--s2)', 'Pago']].forEach(([k, c, t], j) => {
+      const x0 = cx - bw - 1 + j * (bw + 2), y0 = y(r[k]), h = H - B - y0;
+      s += `<path d="${h > 4 ? `M${x0},${H - B}v-${h - 4}a4,4 0 0 1 4,-4h${bw - 8}a4,4 0 0 1 4,4v${h - 4}z` : `M${x0},${H - B}v-${h}h${bw}v${h}z`}" fill="${c}" opacity="${r.nome === atual || !atual ? 1 : 0.55}"/>`;
+    });
+    s += `<rect x="${cx - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent" data-tip="<b>${fmtComp(r.nome)}</b><br>Previsto: ${moneyTxt(r.previsto)}<br>Pago: ${moneyTxt(r.pago)}<br>Taxa de glosa: ${r.taxa == null ? '—' : pct.format(r.taxa)}"/>`;
+    s += `<text x="${cx}" y="${H - 8}" text-anchor="middle"${r.nome === atual ? ' class="lbl"' : ''}>${fmtComp(r.nome)}</text>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--axis)"/></svg>`;
+  el.innerHTML = s;
+}
+
+// ---------- render ----------
+function render() {
+  const c = $('selComp').value;
+  const xs = c ? linhas.filter(l => l.competencia === c) : linhas;
+  const a = agg(xs);
+  $('sub').textContent = (c ? 'Competência ' + fmtComp(c) : 'Todas as competências') + ' · gerado em ' + D.gerado_em;
+
+  const rec = xs.filter(x => x.recurso);
+  const cnt = s => rec.filter(x => key(x.recurso) === s).length;
+  const recuperado = sum(rec, x => x.recuperado);
+  const tile = (k, v, n) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
+  $('tiles').innerHTML =
+    tile('Previsto', brl.format(a.previsto), `${a.n} laudo(s)${a.semValor ? ` · ${a.semValor} sem valor` : ''}`) +
+    tile('Pago', brl.format(a.pago)) +
+    tile('Diferença', signed(a.dif)) +
+    tile('Taxa de glosa', a.taxa == null ? '—' : pct.format(a.taxa), `${brl.format(a.glosado)} glosado`) +
+    tile('Recursos em aberto', cnt('a recorrer') + cnt('recorrido'), `${cnt('revertido')} revertido(s) · ${cnt('mantido')} mantido(s)`) +
+    tile('Valor recuperado', brl.format(recuperado));
+
+  const byLocal = [...groupBy(xs, x => x.local)].map(([nome, g]) => ({ nome, ...agg(g) })).sort((p, q) => q.previsto - p.previsto);
+  hbars($('chLocal'), byLocal);
+  $('tbLocal').innerHTML = table(colsAgg('Local'), byLocal, byLocal.length > 1 ? { nome: 'Total', ...a } : null);
+  const byConv = [...groupBy(xs, x => x.convenio)].map(([nome, g]) => ({ nome, ...agg(g) })).sort((p, q) => q.previsto - p.previsto);
+  $('tbConv').innerHTML = table(colsAgg('Convênio'), byConv, byConv.length > 1 ? { nome: 'Total', ...a } : null);
+
+  // motivos
+  const mot = [...groupBy(xs.filter(x => x.motivo), x => x.motivo)].map(([nome, g]) => ({ nome, n: g.length, v: sum(g, x => x.glosado) })).sort((p, q) => q.n - p.n || q.v - p.v).slice(0, 8);
+  const maxM = Math.max(1, ...mot.map(m => m.v));
+  $('tbMot').innerHTML = mot.length ? table([
+    { t: 'Motivo (como no demonstrativo)', f: r => `<div style="white-space:normal;min-width:160px">${esc(r.nome)}</div><svg width="100%" height="8" aria-hidden="true"><rect x="0" y="1" height="6" rx="3" width="${(r.v / maxM * 100).toFixed(1)}%" fill="var(--s1)" data-tip="${esc(r.nome)}<br>${brl.format(r.v)}"/></svg>` },
+    { t: 'Qtd.', v: 1, f: r => r.n }, { t: 'Valor glosado', v: 1, f: r => brl.format(r.v) }], mot) : '<p class="vazio">Nenhuma glosa.</p>';
+
+  // recursos
+  const rr = ['a recorrer', 'recorrido', 'revertido', 'mantido', 'desistido'].map(s => {
+    const g = rec.filter(x => key(x.recurso) === s);
+    return { nome: s, n: g.length, glosado: sum(g, x => x.glosado), recup: sum(g, x => x.recuperado) };
+  });
+  $('tbRec').innerHTML = rec.length ? table([{ t: 'Situação', f: r => esc(r.nome) }, { t: 'Qtd.', v: 1, f: r => r.n }, { t: 'Valor glosado', v: 1, f: r => brl.format(r.glosado) }, { t: 'Recuperado', v: 1, f: r => r.nome === 'revertido' ? brl.format(r.recup) : '—' }], rr) : '<p class="vazio">Nenhuma glosa.</p>';
+
+  // não pagos e atrasados
+  const np = xs.filter(x => key(x.situacao) === 'nao pago');
+  $('tbNP').innerHTML = np.length ? table([{ t: 'Data', f: r => r.data }, { t: 'Atendimento', f: r => esc(r.atendimento) }, { t: 'Local', f: r => esc(r.local) }, { t: 'Exame', f: r => esc(r.exame) }, { t: 'Convênio', f: r => esc(r.convenio) }, { t: 'Valor', v: 1, f: r => money(r.previsto) }], np) : '<p class="vazio">Nenhum laudo não pago.</p>';
+  const atr = (D.atrasados || []).filter(x => !c || x.competencia === c);
+  $('tbAtr').innerHTML = atr.length ? table([{ t: 'Local', f: r => esc(r.local) }, { t: 'Competência', f: r => fmtComp(r.competencia) }, { t: 'Vencido em', f: r => r.vencido_em }, { t: 'Dias de atraso', v: 1, f: r => r.dias }], atr) : '<p class="vazio">Nenhum pagamento atrasado.</p>';
+
+  // comparação
+  const hist = comps.filter(k => !c || k <= c).slice(-12).map(k => ({ nome: k, ...agg(linhas.filter(l => l.competencia === k)) }));
+  vbars($('chComp'), hist, c);
+  $('tbHist').innerHTML = table([{ t: 'Competência', f: r => fmtComp(r.nome) }, ...colsAgg('').slice(1)], hist);
+
+  // sem valor
+  const sv = xs.filter(x => x.previsto == null);
+  $('tbSV').innerHTML = sv.length ? table([{ t: 'Data', f: r => r.data }, { t: 'Atendimento', f: r => esc(r.atendimento) }, { t: 'Local', f: r => esc(r.local) }, { t: 'Exame', f: r => esc(r.exame) }, { t: 'Convênio', f: r => esc(r.convenio) }, { t: 'Competência', f: r => fmtComp(r.competencia) }], sv) : '<p class="vazio">Todos os laudos têm valor previsto.</p>';
+}
+
+const sel = $('selComp');
+sel.innerHTML = '<option value="">Todas</option>' + comps.slice().reverse().map(k => `<option value="${k}">${fmtComp(k)}</option>`).join('');
+sel.value = D.competencia && comps.includes(D.competencia) ? D.competencia : (comps[comps.length - 1] || '');
+sel.addEventListener('change', render);
+addEventListener('resize', () => { clearTimeout(window.__r); window.__r = setTimeout(render, 150); });
+render();
+</script>
+</body>
+</html>

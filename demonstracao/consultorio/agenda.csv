@@ -1,0 +1,5 @@
+﻿"id";"data";"hora";"local";"tipo";"identificacao";"convenio";"status";"valor";"recebido";"observacao"
+"ex001";"01/12/2026";"08:00";"Clínica Exemplo A";"ETT";"EX-0001";"Particular";"realizado";"300,00";"sim";"EXEMPLO FICTÍCIO"
+"ex002";"01/12/2026";"09:00";"Clínica Exemplo A";"ETT";"EX-0002";"Convênio Exemplo";"realizado";"";"não";"EXEMPLO FICTÍCIO"
+"ex003";"02/12/2026";"10:00";"Hospital Exemplo B";"ETE";"EX-0003";"Convênio Exemplo";"realizado";"";"não";"EXEMPLO FICTÍCIO"
+"ex004";"28/12/2026";"08:30";"Clínica Exemplo A";"Consulta";"EX-0004";"Particular";"agendado";"250,00";"não";"EXEMPLO FICTÍCIO"

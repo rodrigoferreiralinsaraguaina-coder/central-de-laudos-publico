@@ -1,0 +1,1014 @@
+ARQUIVO 02 — ECOCARDIOGRAMA TRANSTORÁCICO (ETT/ETS) — COMPLETO
+PARTE A (configuração consolidada do médico) prevalece sobre a PARTE B
+(modelo-base genérico do ETT) quando forem diferentes.
+
+
+███████████████████████████████████████████████████████████████████
+PARTE A — CONFIGURAÇÃO CONSOLIDADA DO MÉDICO (antigo 02_ETT_CONFIGURACAO_CONSOLIDADA)
+███████████████████████████████████████████████████████████████████
+
+═══════════════════════════════════════════════════════════════════
+02 — ETT: CONFIGURAÇÃO CONSOLIDADA DO MÉDICO
+Substitui a leitura conjunta de CONFIGURACAO_MEDICO + ADENDOS 1 a 8
+Versão 1.2.
+═══════════════════════════════════════════════════════════════════
+
+COMO LER
+- Complementa o modelo-base genérico do ETT (PARTE B, abaixo) e,
+  quando diferente, PREVALECE sobre ele.
+- Identificação, pastas, saída por local, arredondamento, nome de
+  arquivo e assinatura no Acrobat estão em 01_REGRAS_COMUNS.
+- Regras marcadas [DEFINITIVO] não precisam de nova confirmação; [PROPOSTA]
+  ou "perguntar" = confirmar com o médico.
+- Itens que substituem regras do modelo-base estão indicados com ►.
+
+═══════════════════════════════════════════════════════════════════
+A. FONTES DE DADOS POR APARELHO
+═══════════════════════════════════════════════════════════════════
+EQUIPAMENTOS PHILIPS (ex.: linha Affiniti) — rótulos em inglês
+- DAO = "AoR Diam (2D)"; "Asc Ao Diam" = aorta ascendente. DAO às
+  vezes não aparece (pode derivar de LA/Ao, mas confirmar). Onda E às
+  vezes não aparece → confirmar (não derivar só de E/e'). Onda A não
+  medida → linha de valores sem A e sem E/A.
+- Report pode trazer identificação, peso/altura, Referring Physician
+  (usar como Indicação), 2D, volumes, TAPSE (MMode), RV S Vel (S'),
+  RV FAC, "TV Vmax"/"TR Vmax" (= VPS da IT), Doppler mitral (E, A,
+  E/A, DT), e' septal/lateral, E/e', cava (MMode), MR ERO/volume/PISA,
+  AR VC, "AutoStrain LV" quando feito. Qualitativos (valvas, graus)
+  vêm por ditado.
+- "E/Med E`" = E/e' septal → calcular a E/e' média.
+- "MV P½t"/"MVA (P½t)" aparecem sem estenose mitral → NÃO usar.
+- Peso/altura às vezes vazios → perguntar. Sexo errado ou vazio →
+  confirmar. Rótulos de cava podem vir invertidos (Exp/Ins). Valores
+  entre colchetes (ex.: "[0.9]") aceitos.
+- "AI Vmax" pode repetir a medida da valva aórtica → perguntar.
+- Rótulos de VE trocados (PP/DDVE/DSVE implausíveis) → não usar,
+  pedir ditado. Tela sem LVIDs → DSVE por ditado.
+
+EQUIPAMENTOS PHILIPS — rótulos em português (ficha + relatório)
+- Ficha da recepção: nome, DN, sexo, convênio, peso/altura, "Médico
+  Guia"/"Médico responsável". Médico Guia = o próprio médico →
+  Indicação com o nome abreviado dele. Campo vazio ou "sem pedido"
+  manuscrito → Indicação em branco.
+- Rótulos: PAVDd = DDVD (pode faltar → perguntar); SIVd; DIVEd/DIVEs;
+  PPVEd; Diâm. AoR = DAO; Dimen AE = DAE; VOL AE BIPLANAR; AD 4C;
+  TAPSE; Vmáx./GP máx. RT = IT; Vel. E' lat./Méd. = e' lateral/
+  septal; VEL E PICO VM = onda E. Só "GP A pico VM" → converter para
+  velocidade. "Tempo P1/2t VM" → não usar. Onda A e S' do VD costumam
+  vir por ditado.
+
+EQUIPAMENTOS GE (Vivid, tela "Informações do paciente")
+- Tela traz nome, DN, idade, altura, peso, ASC (recalcular por
+  Mosteller). Sexo pode vir sem marcação → confirmar. Medidas,
+  Doppler e volumes por ditado; em geral sem fotos.
+- Volumes do AE/AD: ditados em mL → indexar por Mosteller; se o
+  médico disser que já são indexados (mL/m²), usar direto.
+- "Pressão transvalvar mitral" ditada junto com IT = gradiente da
+  TRICÚSPIDE. Gradiente da IT "mais a cava" → somar a PAD da tabela.
+
+MÉDICOS SOLICITANTES E CONVÊNIOS
+- Registrar aqui, por local, a grafia correta dos médicos
+  solicitantes e dos convênios que o médico confirmar (o ditado por
+  voz costuma errar nomes próprios).
+
+DITADO — termos fonéticos conhecidos
+- "A cinesia"/"a sinergia" = acinesia. "VR" = VE. "Rígido"/"ígido" =
+  hígido. "Provas todas normais" = valvas normais. "Átrio esquerdo
+  42" = DAE 42 mm. Septo "7,9" → 8 mm.
+- Cava ditada com inspiração > expiração → inverter (confirmado).
+- Peso/altura: usar os do aparelho, salvo ditado em contrário.
+
+═══════════════════════════════════════════════════════════════════
+B. VENTRÍCULO ESQUERDO
+═══════════════════════════════════════════════════════════════════
+ESPESSURA [DEFINITIVO]
+- Mulher com SIV/PP 10 mm → "Aumento discreto" (corte ASE feminino
+  0,6–0,9 cm), mesmo com a referência impressa 07–11 mm. Homem com 11
+  mm → "Aumento discreto". Se o médico ditar descrição normal, seguir
+  o ditado.
+- Mulher com 10 mm e geometria normal → "Aumento discreto" na
+  Descrição, SEM linha na Conclusão.
+
+GEOMETRIA (Massa/SC × ERP)
+- Remodelamento concêntrico (massa normal + ERP > 0,42) entra na
+  Conclusão mesmo com ditado "normal"; avisar na pendência.
+- ERP exatamente 0,42 → geometria normal.
+- Massa/SC aumentada + ERP ≤ 0,42 → HIPERTROFIA EXCÊNTRICA DE GRAU
+  [X] na Conclusão, mesmo com espessura descrita como normal.
+- Massa/SC aumentada + ERP > 0,42 → hipertrofia concêntrica com grau.
+- "Hipertrofia" ditada com massa/SC normal e ERP > 0,42 → médico
+  aceitou REMODELAMENTO CONCÊNTRICO pela tabela.
+- Massa/SC logo acima de um corte → grau pela tabela.
+- Obesidade grave (IMC > 40): seguir a tabela por SC, sem indexar
+  pela altura.
+- VE pequeno / paciente magra ou jovem com ERP 0,43–0,49: o médico
+  já EXCLUIU e já INCLUIU → PERGUNTAR quando o ditado for "normal".
+
+TAMANHO DO VE
+- DDVE 60–61 mm em mulher → "Aumento moderado" + "AUMENTO MODERADO
+  DO VENTRÍCULO ESQUERDO."
+- DDVE 73 mm → "AUMENTO IMPORTANTE DO VENTRÍCULO ESQUERDO."
+
+FUNÇÃO / FE
+- DSVE abaixo da referência e FE Teicholtz acima do normal ASE
+  (75–78%) → manter o valor e "Função: Normal".
+- FE Teicholtz 54% em mulher → "Função: Limite inferior da
+  normalidade".
+- [DEFINITIVO] FE DISCORDANTE (Teicholtz × Simpson): função na
+  Descrição segue o SIMPSON; Observação: "A fração de ejeção pelo
+  modo M (Teicholtz) pode não refletir a função sistólica global do
+  ventrículo esquerdo." (com alteração segmentar: "...do ventrículo
+  esquerdo, em razão das alterações da contração segmentar.").
+  Conclusão: "DISFUNÇÃO SISTÓLICA DO VENTRÍCULO ESQUERDO DE GRAU
+  [X]." com grau pela FE de Simpson (34% → moderado; 46–47% →
+  discreto).
+- Simpson do bull's-eye (FE/VDF/VSF bi-plane) entra na Observação
+  antes do strain, com volumes indexados por Mosteller.
+
+CONTRAÇÃO SEGMENTAR [DEFINITIVO — formato compacto]
+- Uma linha por alteração dentro de "Contração segmentar do VE":
+  "Acinesia: Região média da parede anterosseptal" · "Acinesia:
+  Região médio-apical do septo" · "Acinesia: Ápice do VE" etc.
+- Septo interventricular › Movimento: "Acinesia"/"Hipocinesia"
+  quando houver.
+- Afilamento: "Acinesia: Região médio-basal da parede anterosseptal,
+  que se encontra discretamente afilada".
+- Conclusão numa linha, com o ventrículo especificado: "ACINESIA DAS
+  PAREDES [...] E DO ÁPICE DO VENTRÍCULO ESQUERDO." / "HIPOCINESIA
+  DA REGIÃO MÉDIO-BASAL DO SEPTO E ACINESIA DA REGIÃO MÉDIO-BASAL DA
+  PAREDE INFERIOR DO VENTRÍCULO ESQUERDO."
+- Hipocinesia difusa: Contração segmentar "Movimento: Hipocinesia
+  difusa"; Conclusão "HIPOCINESIA DIFUSA DO VENTRÍCULO ESQUERDO."
+- Aneurisma apical: Observação "Aneurisma apical pequeno do
+  ventrículo esquerdo, localizado na região apical da parede [X]."
+  Conclusão "ANEURISMA APICAL DO VENTRÍCULO ESQUERDO."
+
+═══════════════════════════════════════════════════════════════════
+C. STRAIN (speckle tracking) — exame com strain usa sigla ETS
+═══════════════════════════════════════════════════════════════════
+[DEFINITIVO] SEM SINAL NEGATIVO em todos os valores e na
+referência ("normal ≥ 18%"). Valores DITADOS prevalecem sobre a tela.
+Aviso de variação de FC > 10% do QApps → ignorar.
+
+STRAIN DO VE — Observação, após a linha do Simpson:
+"Strain longitudinal global do VE (speckle tracking): [X]% (A4C [X]%;
+A2C [X]%; A3C [X]%), [classificação], [padrão]."
+- Reduzido + segmentar: "...reduzido (normal ≥ 18%), com redução
+  mais acentuada nos segmentos [...]." Conclusão: "STRAIN
+  LONGITUDINAL GLOBAL DO VENTRÍCULO ESQUERDO REDUZIDO, COM ALTERAÇÕES
+  SEGMENTARES." Com FE normal, acrescentar "DISFUNÇÃO SUBCLÍNICA DO
+  VENTRÍCULO ESQUERDO." (com FE reduzida, NÃO).
+- Reduzido difuso: "...reduzido (normal ≥ 18%), com padrão
+  heterogêneo e comprometimento difuso, mais acentuado nas regiões
+  médio-basais, poupando parcialmente o ápice do ventrículo
+  esquerdo." Descrição Cavidade do VE › Função "Disfunção sistólica
+  subclínica (strain longitudinal global reduzido)". Conclusão
+  "STRAIN LONGITUDINAL GLOBAL DO VENTRÍCULO ESQUERDO REDUZIDO, COM
+  COMPROMETIMENTO DIFUSO E HETEROGÊNEO." + "DISFUNÇÃO SUBCLÍNICA DO
+  VENTRÍCULO ESQUERDO."
+- Normal: "...dentro da normalidade (normal ≥ 18%), com strain
+  segmentar também dentro da normalidade." Nada na Conclusão.
+- Normal heterogêneo (artefato): "...dentro da normalidade (normal ≥
+  18%), com padrão discretamente heterogêneo, achados inespecíficos,
+  provavelmente secundários a artefatos relacionados à janela
+  acústica limitada." / "...sem comprometimento segmentar
+  significativo, sugestivo de artefatos relacionados à janela
+  acústica difícil." Nada na Conclusão.
+- Normal com redução basal isolada: "...dentro da normalidade (normal
+  ≥ 18%), com padrão heterogêneo, com redução discreta e isolada nos
+  segmentos basais [X], podendo sugerir pequena variação da
+  normalidade." Nada na Conclusão.
+- Limítrofe (17,8%): "...no limite inferior da normalidade (normal ≥
+  18%), com padrão homogêneo, sem alterações segmentares
+  significativas e com curvas de padrão normal." Nada na Conclusão.
+- Padrão segmentar não ditado → Claude propõe pelo bull's-eye.
+
+STRAIN DO VD (Philips, AP4 do VD) — Observação:
+"Strain longitudinal do VD (speckle tracking, corte apical de 4
+câmaras): [X]%; parede livre: [X]% (basal [X]%; média [X]%; apical
+[X]%), reduzido (normal > 20%), apesar dos parâmetros convencionais
+de função sistólica do VD normais." Conclusão: "STRAIN LONGITUDINAL DO
+VENTRÍCULO DIREITO REDUZIDO." + "DISFUNÇÃO SUBCLÍNICA DO VENTRÍCULO
+DIREITO." A frase do VD (TAPSE/FAC/subjetiva) vem DEPOIS das linhas
+de strain.
+
+LAUDO PARCIAL: strain feito depois → gerar com sufixo "_PARCIAL" e
+sigla ETS; na versão final, tirar o sufixo.
+
+SUGESTÃO DE STRAIN (Observação, última; aprovada): "Diante de [achado/
+contexto clínico], sugere-se complementar a avaliação com o estudo da
+deformação miocárdica (strain)."
+
+═══════════════════════════════════════════════════════════════════
+D. FUNÇÃO DIASTÓLICA (algoritmo ASE + precedentes)
+═══════════════════════════════════════════════════════════════════
+Não ditada → Claude propõe o grau pelo algoritmo ASE e avisa.
+Doença miocárdica = remodelamento, hipertrofia, alteração segmentar
+ou strain reduzido.
+
+COM doença miocárdica
+- E/A ≤ 0,8 e E ≤ 50 → GRAU I (mesmo com ditado "tudo normal";
+  avisar).
+- E/A ≤ 0,8, E > 50 e critérios negativos → o médico ORA aceitou
+  grau I, ORA preferiu normal → PERGUNTAR.
+- E/A ≤ 0,8, E > 50, 1 positivo + 1 negativo → médico escolheu
+  grau I.
+- E/A ~1 (0,8–2), e' septal e lateral normais, critérios negativos →
+  FUNÇÃO NORMAL (só valores).
+- E/A 0,8–2, E > 50, critérios negativos e e' baixos → grau I.
+- E/A 0,8–2 com 2 de 3 critérios positivos → GRAU II.
+- E/A ≥ 2 (ou A muito baixa confirmada, em ritmo sinusal) → GRAU III.
+
+SEM doença miocárdica
+- Só e' baixo(s) (septal e/ou lateral), E/e', AE e IT normais →
+  NORMAL, só a linha de valores.
+- E/A 0,5–0,6 com E ≤ 50 e e' muito baixos, sem outros critérios →
+  médico escolheu NORMAL.
+- E/A 0,59 com IT > 2,8 m/s e e' baixas → médico escolheu NORMAL.
+- E/A > 2 em jovem com e' normais → normal.
+- E/A 1,5 com critérios negativos → normal.
+
+CRITÉRIOS INCOMPLETOS
+- E/A 0,8–2 sem IT (2 critérios): 1 positivo + 1 negativo →
+  INDETERMINADA (frase própria, fora da Conclusão); 2 de 2 positivos
+  → GRAU II.
+
+LINHA DE VALORES
+- Tempo de desaceleração do aparelho entra após E/A ("...relação
+  E/A: [X]; tempo de desaceleração: [X] ms."), mesmo prolongado
+  ou curto por taquicardia.
+- Só e' septal: "Onda e' septal: [X] cm/s; relação E/e' septal:
+  [X]." · e' septal = lateral: "Onda e': [X] cm/s; relação E/e':
+  [X]".
+- Valores diastólicos podem ir no mesmo parágrafo da frase do grau
+  para caber em 2 páginas.
+
+NÃO AVALIADA (Doppler, fora da Conclusão)
+- FA/ritmo irregular: "Função diastólica do ventrículo esquerdo não
+  avaliada em razão da significativa irregularidade do ritmo
+  cardíaco." + Observação "Ritmo de fibrilação atrial durante o
+  exame." (oferecer ao médico incluir na Conclusão).
+- IM importante: "Função diastólica do ventrículo esquerdo não
+  avaliada em razão da insuficiência mitral significativa."
+
+═══════════════════════════════════════════════════════════════════
+E. ÁTRIOS
+═══════════════════════════════════════════════════════════════════
+► [DEFINITIVO] VOLUME DO AE INDEXADO: normal < 34 mL/m² (ASE),
+  volume biplano indexado por Mosteller. 34–41 discreto | 42–48
+  moderado | > 48 importante. (Substitui a tabela "normal ≤ 28" do
+  modelo-base.)
+- DAE × volume divergentes → graduar pelo VOLUME.
+- Volume biplano ausente → omitir a linha; só em 4 câmaras → o
+  médico pediu para calcular e constar como "Volume AE/SC (4C)".
+- Relação AO/AE "Aumentada" com AE importante.
+- AD indexado: graduar pela referência adotada pelo médico
+  [PROPOSTA]; aumento importante → "AUMENTO IMPORTANTE DO ÁTRIO
+  DIREITO." na Conclusão.
+- Aumento dos dois átrios do mesmo grau → pode unir: "AUMENTO
+  IMPORTANTE DOS ÁTRIOS ESQUERDO E DIREITO."
+
+═══════════════════════════════════════════════════════════════════
+F. VENTRÍCULO DIREITO
+═══════════════════════════════════════════════════════════════════
+- [DEFINITIVO] DDVD > 26 mm: MANTER o valor medido (trocar
+  para 26 só se ditado). Sinalizar. DDVD 27–29 mm mantido com
+  "Ventrículo direito: Normal".
+- ► [DEFINITIVO] MEDIDAS APICAIS DO VD — Observação, logo
+  ANTES da frase de função do VD: "Ventrículo direito (corte apical):
+  diâmetro basal de [X] mm (normal ≤ 41 mm); diâmetro médio de [X] mm
+  (normal ≤ 35 mm); comprimento longitudinal de [X] mm (normal ≤ 83
+  mm)." Philips: RV Base / RV Mid / RV Length. Só os medidos. Acima
+  do normal → sinalizar. (Substitui a frase antiga do VD basal.)
+
+FRASES DE FUNÇÃO DO VD (Observação)
+- TAPSE + FAC: "Função sistólica do ventrículo direito preservada:
+  TAPSE de [X] mm (normal ≥ 17 mm); variação fracional da área (FAC)
+  de [X]% (normal ≥ 35%)." + S' no Doppler: "Onda S' tricúspide
+  (Doppler tecidual): [X] cm/s (normal ≥ 9,5 cm/s)."
+- Só TAPSE: frase só com o TAPSE (FAC fora da legenda).
+- Só FAC: "Função sistólica do ventrículo direito preservada:
+  variação fracional da área (FAC) de [X]% (normal ≥ 35%)." + S' no
+  Doppler (TAPSE fora da legenda).
+- Subjetiva + FAC: "Função sistólica do ventrículo direito normal à
+  análise subjetiva; variação fracional da área (FAC) de [X]% (normal
+  ≥ 35%)."
+- Sem TAPSE/FAC, com S': "Função sistólica do ventrículo direito
+  normal à análise subjetiva. Onda S' tricúspide (Doppler tecidual):
+  [X] cm/s (normal ≥ 9,5 cm/s)." (S' só na Observação).
+- Sem nada: "Função sistólica do ventrículo direito normal à análise
+  subjetiva."
+- S' < 9,5 com TAPSE/FAC normais → valor entra, função preservada.
+  TAPSE que arredonda para 17 = preservada. FAC alto é mantido.
+- Pediátrico: TAPSE/S'/E/e' sem referências de adulto.
+
+AUMENTO / DISFUNÇÃO
+- VD aumentado com função normal: Descrição "Ventrículo direito" ›
+  Tamanho "Aumento discreto" / Função "Normal" + Conclusão "AUMENTO
+  DISCRETO DO VENTRÍCULO DIREITO, COM FUNÇÃO SISTÓLICA NORMAL."
+  (inclusive quando só o diâmetro basal está aumentado: 43–50 mm).
+- Disfunção sistólica do VD: Descrição Tamanho/Função ("Diminuição
+  [grau]"); Doppler S'; Observação "Função sistólica do ventrículo
+  direito reduzida: TAPSE de [X] mm (normal ≥ 17 mm); variação
+  fracional da área (FAC) de [X]% (normal ≥ 35%)."; Conclusão
+  "DISFUNÇÃO SISTÓLICA DO VENTRÍCULO DIREITO DE GRAU [X]."
+
+═══════════════════════════════════════════════════════════════════
+G. AORTA
+═══════════════════════════════════════════════════════════════════
+- [DEFINITIVO] AORTA ASCENDENTE medida → SEMPRE na Observação
+  ("Diâmetro da aorta ascendente: [X] mm."), qualquer valor, sem
+  precisar confirmar.
+- DAO (seio) 37 mm ditado "no limite superior" → "Aorta: Limite
+  superior da normalidade", fora da Conclusão.
+- DAO > 37 mm → sinalizar. DAO 38–47 mm → "Aorta: Aumento discreto" +
+  "ECTASIA DE AORTA ASCENDENTE (SEIO AÓRTICO) DE GRAU DISCRETO."
+  (grau ditado prevalece).
+- Ectasia SÓ da ascendente (seio normal): "Aorta: Normal" + diâmetro
+  na Observação + "ECTASIA DE AORTA ASCENDENTE DE GRAU [X]." (sem
+  "(SEIO AÓRTICO)").
+
+═══════════════════════════════════════════════════════════════════
+H. VALVAS, DOPPLER E CONCLUSÃO
+═══════════════════════════════════════════════════════════════════
+REGRA DO ACHADO ÚNICO E FRASE DOS 80% [DEFINITIVO]
+- Frase dos 80% só quando a IT/IP discreta for o ÚNICO achado →
+  "NORMAL SOB O ASPECTO ANATÔMICO." + frase dos 80%.
+- Havendo QUALQUER outro achado (IM/IAo mínimas, espessamento
+  aórtico, AE discreto, DD grau I, hipertrofia...) → todos entram na
+  Conclusão, inclusive a IT discreta, e SEM a frase dos 80%.
+- Nunca usar a frase dos 80% com hipertensão pulmonar.
+- Escape mitral + IT discreta como único outro achado → "NORMAL SOB
+  O ASPECTO ANATÔMICO." + 80%. Escape isolado → "NORMAL.".
+- IT sem grau ditado → propor discreta.
+
+GRAUS
+- "Mínimo" de IM/IAo entra na Conclusão ("INSUFICIÊNCIA MITRAL DE
+  GRAU MÍNIMO.") e conta como outro achado.
+- Grau ditado × vena contracta divergentes → avisar na pendência.
+
+VALVA MITRAL
+- Escape isolado: Valvas "Mitral: Escape valvar ao Doppler." + frase
+  de escape no Doppler; fora da Conclusão.
+- IM com quantificação do aparelho — Doppler, linha após a frase da
+  IM: "Área do orifício regurgitante efetivo (ERO): [X] cm². Volume
+  regurgitante: [X] mL. Raio PISA: [X] mm." (sem volume: só ERO e
+  raio PISA). Legenda com ERO.
+- Ruído no jato: Doppler "Presença de ruído de alta vibração no jato
+  regurgitante, sugestivo de calcificação valvar."; Valvas só
+  "Insuficiente.".
+- IM importante: Observação "A fração de ejeção pode estar
+  superestimada em razão da insuficiência mitral significativa."
+  Gradiente mitral elevado por hiperfluxo → não é estenose.
+- Calcificação do anel mitral: Valvas "Calcificação do anel mitral;
+  insuficiente." (sem IM: "Calcificação do anel mitral.") ·
+  Observação "Calcificação discreta do anel mitral." · Conclusão
+  "CALCIFICAÇÃO DO ANEL MITRAL." (com grau ditado: "...DE GRAU
+  DISCRETO.").
+- Calcificação em pontos: Valvas "Mitral: Calcificação no folheto
+  anterior e no anel; insuficiente." · Observação "Pontos de
+  calcificação discreta no folheto anterior da valva mitral, próximo
+  à borda, e na região posterior do anel mitral." · Conclusão
+  "CALCIFICAÇÃO VALVAR E DO ANEL MITRAL DE GRAU DISCRETO."
+
+VALVA AÓRTICA
+- Espessamento discreto (ou sem grau ditado → discreto): Valvas
+  "Aórtica: Espessada[, insuficiente]." · Observação "Espessamento
+  discreto dos folhetos da valva aórtica." · Conclusão "ESPESSAMENTO
+  VALVAR AÓRTICO DE GRAU DISCRETO."
+- Espessamento e calcificação importantes: Observação "Espessamento
+  e calcificação importantes dos folhetos da valva aórtica." ·
+  Conclusão "ESPESSAMENTO E CALCIFICAÇÃO VALVAR AÓRTICA DE GRAU
+  IMPORTANTE."
+- IAo com dados do aparelho — Doppler, após a frase da IAo: "Vena
+  contracta: [X] mm. Pressure half-time: [X] ms." (ou só VC). "AR VC"
+  sem IAo ditada → perguntar. IAo importante com reversão: "Vena
+  contracta: [X] mm. Reversão holodiastólica do fluxo na aorta
+  abdominal."
+- Fluxo aórtico discretamente acelerado sem estenose: "Fluxo
+  discretamente acelerado através da valva aórtica, com velocidade
+  máxima de [X] cm/s (gradiente sistólico de pico de [X] mmHg), sem
+  caracterizar estenose aórtica."
+- Estenose aórtica: área e área indexada na Observação quando
+  ditado ("Área valvar aórtica estimada pela equação de
+  continuidade: [X] cm². Área valvar aórtica indexada: [X] cm²/m²."),
+  indexada por Mosteller. Pode juntar a área com a frase da estenose
+  no mesmo parágrafo.
+- EAo baixo fluxo/baixo gradiente com FE reduzida (pseudoestenose):
+  graduação pelo médico. Valva bicúspide: Valvas "Aórtica: Bicúspide, espessada
+  e calcificada; estenótica." · Observação "Valva aórtica bicúspide,
+  com espessamento e calcificação discretos dos folhetos." + frase
+  do gradiente subestimado · Conclusão "VALVA AÓRTICA BICÚSPIDE." +
+  "ESTENOSE AÓRTICA DE GRAU [X]."
+
+PRÓTESE BIOLÓGICA AÓRTICA [DEFINITIVO]
+- Critérios ASE de prótese aórtica: VPS < 3 m/s, gradiente médio
+  < 20 mmHg, índice adimensional ≥ 0,30, EOA > 1,2 cm², tempo de
+  aceleração < 80 ms = normal; 3–4 m/s, 20–35, 0,25–0,29, 0,8–1,2,
+  80–100 = possível estenose; > 4, > 35, < 0,25, < 0,8, > 100 =
+  estenose significativa. EOA discordante com VSVE pequena → o
+  índice adimensional pesa mais.
+- Valvas "Aórtica: Prótese biológica normofuncionante."
+- Doppler: "Fluxo sistólico anterógrado através da prótese biológica
+  em posição aórtica, com gradiente sistólico de pico de [X] mmHg
+  (VPS: [X] cm/s). Gradiente sistólico médio de [X] mmHg. Índice
+  adimensional (VTI VSVE/VTI Ao): [X]." · refluxo central: "Fluxo
+  regurgitante central de mínima magnitude pela prótese, de aspecto
+  fisiológico." · leak: "Fluxo turbulento de mínima magnitude junto
+  ao anel da prótese, compatível com vazamento paravalvar."
+- Observação (mismatch): "Área valvar efetiva da prótese indexada de
+  [X] cm²/m², sugestiva de desproporção prótese-paciente (mismatch)."
+  (> 0,85 ausente | 0,65–0,85 moderada | < 0,65 importante). A EOA
+  absoluta não entra no Doppler.
+- Conclusão: "PRÓTESE BIOLÓGICA EM POSIÇÃO AÓRTICA NORMOFUNCIONANTE."
+  · "DESPROPORÇÃO PRÓTESE-PACIENTE DE GRAU [X]." · "VAZAMENTO
+  PARAVALVAR AÓRTICO MÍNIMO."
+
+VALVA PULMONAR
+- Fluxo discretamente acelerado: "Fluxo discretamente acelerado
+  através da valva pulmonar, com velocidade máxima de [X] cm/s
+  (gradiente sistólico de pico de [X] mmHg), sem caracterizar
+  estenose pulmonar." Valva "Normal.", fora da Conclusão.
+
+VALVOPATIA REUMÁTICA [PROPOSTA]
+- Valvas "Mitral/Aórtica: Aspecto reumático; insuficiente." ·
+  Observação "Valvas mitral e aórtica de aspecto reumático." ·
+  Conclusão (1ª linha) "VALVOPATIA MITRAL E AÓRTICA DE ASPECTO
+  REUMÁTICO."
+
+═══════════════════════════════════════════════════════════════════
+I. VEIA CAVA, PAD, PSVD E HIPERTENSÃO PULMONAR
+═══════════════════════════════════════════════════════════════════
+PAD PELA CAVA (tabela estrita ASE)
+- VCI ≤ 21 mm e colapso > 50% → 3; VCI > 21 e colapso < 50% → 15;
+  demais → 8 mmHg. Colapso de EXATAMENTE 50% → 8 (avisar). VCI ≤ 21
+  com colapso < 50% → 8.
+- Colapso perto de 50%: calcular com os valores BRUTOS do aparelho;
+  se o arredondamento para mm mudar a faixa, mostrar a cava com 1
+  casa decimal (ex.: 12,6/6,5 mm; 48%) e o colapso com decimal se
+  preciso ("50,5%").
+
+SEM CAVA
+- Padrão nos lotes recentes: Opção 2 com PAD considerada
+  5 mmHg ("Pressão atrial direita considerada em 5 mmHg para a
+  estimativa da pressão sistólica do ventrículo direito.").
+- Aparelho com "RA Pressure" (ex.: 10 mmHg) → perguntar.
+- PAD ditada (ex.: 15) → Opção 2 com o valor ditado.
+- Sem IT e sem cava medida → nenhuma frase sobre a cava.
+
+► HIPERTENSÃO PULMONAR [DEFINITIVO — substitui "só se
+  ditada"]
+- Havendo HP pela PSVD, ela SEMPRE entra na Conclusão ("HIPERTENSÃO
+  PULMONAR DE GRAU [X].") mesmo sem ditado, sem a frase dos 80%.
+- Entra TAMBÉM na Observação, depois da frase da cava/
+  PAD: "Pressão sistólica estimada no ventrículo direito compatível
+  com hipertensão pulmonar de grau [X]." [frase aprovada]. O número da PSVD continua só no Doppler.
+- Grau pela PSVD (proposto por Claude, confirmado na prática): 36–50
+  discreto | 51–70 moderado | > 70 mmHg importante.
+- Valvas "Pulmonar: Sinais de hipertensão pulmonar." nos casos
+  claros (PSVD ≥ 41).
+- PSVD 36–40 (limítrofe): PERGUNTAR ao médico entre HP DE GRAU
+  DISCRETO na Conclusão (Valvas pulmonar "Normal.", sem frase
+  limítrofe) e a frase de PSVD limítrofe.
+
+═══════════════════════════════════════════════════════════════════
+J. OUTROS ACHADOS (frases aprovadas)
+═══════════════════════════════════════════════════════════════════
+- MARCA-PASSO: Observação "Ritmo sinusal durante o exame (paciente
+  portador(a) de marca-passo, com estimulação inibida no momento)." (só
+  se ditado) · "Presença de eletrodo de marca-passo no átrio direito
+  e no ventrículo direito." · Conclusão "PORTADOR(A) DE MARCA-PASSO."
+- DERRAME PERICÁRDICO MÍNIMO: Descrição "Pericárdio: Derrame mínimo" ·
+  Observação "Derrame pericárdico de grau mínimo, adjacente à parede
+  livre do ventrículo direito, sem repercussão hemodinâmica." ·
+  Conclusão "DERRAME PERICÁRDICO DE GRAU MÍNIMO."
+- DERRAME PLEURAL: Observação "Derrame pleural [unilateral à direita/
+  à esquerda/bilateral] de [pequeno/moderado/grande] volume."
+- GORDURA PERICÁRDICA: Descrição "Pericárdio: Gordura pericárdica".
+- EXAME EM LEITO (UCI/UTI) SEM COLABORAÇÃO: 1ª frase da Observação
+  trocada por "Exame realizado em leito de [UCI/UTI], sem colaboração
+  do paciente, com limitação da qualidade técnica."; última (se
+  ditado): "Sugerimos repetição do exame após melhora clínica."
+- "Sem alterações valvares, sem refluxo" → todas as valvas "Normal."
+  + "Fluxos transvalvares com velocidades e padrões normais."
+- COMPARAÇÃO com melhora: "Em relação ao exame anterior (DD/MM/AAAA),
+  observamos: normalização da contração segmentar e da função
+  sistólica do ventrículo esquerdo."
+- CARDIOPATIA CONGÊNITA OPERADA: descrever conforme o ditado; um
+  item por linha na Conclusão; PERGUNTAR o que não estiver previsto.
+- PEDIÁTRICO: lactente e adolescente (até 17 anos) → padrão
+  pediátrico do modelo-base, legenda sem Devereux; tudo normal →
+  "NORMAL.". Adolescente com padrão adulto só a pedido.
+
+═══════════════════════════════════════════════════════════════════
+K. LAYOUT (2 páginas)
+═══════════════════════════════════════════════════════════════════
+- NUNCA reduzir fonte/espaços para caber — o médico considera fora
+  do padrão. Compactar o CONTEÚDO: juntar frases no mesmo parágrafo
+  (área valvar com a frase da estenose; valores diastólicos com a
+  frase do grau), unir átrios na Conclusão.
+- ► Layout de cada local (logotipo/rodapé) — ver 01_REGRAS_COMUNS.
+
+═══════════════════════════════════════════════════════════════════
+L. NOVAS DECISÕES (registrar aqui)
+═══════════════════════════════════════════════════════════════════
+(vazio)
+
+
+███████████████████████████████████████████████████████████████████
+PARTE B — MODELO-BASE GENÉRICO DO ETT
+███████████████████████████████████████████████████████████████████
+
+═══════════════════════════════════════════════════════════════════
+MODELO-BASE — ECOCARDIOGRAMA TRANSTORÁCICO (ETT/ETS)
+Versão genérica 1.0 — texto próprio desta versão compartilhável.
+═══════════════════════════════════════════════════════════════════
+
+AVISO
+- Modelo de partida, redigido a partir de diretrizes publicadas
+  (ASE/EACVI — quantificação de câmaras 2015, função diastólica 2016,
+  regurgitações nativas 2017, estenoses 2009/2017; ESC/ERS 2022 —
+  hipertensão pulmonar). Confira os cortes com a versão das
+  diretrizes que você adota antes de usar.
+- O médico responsável revisa, corrige e assina todo laudo. Nenhum
+  valor, grau ou frase deste modelo substitui o julgamento clínico.
+- PRECEDÊNCIA: conversa atual > PARTE A deste arquivo > arquivo 01 >
+  esta PARTE B. Ajuste este modelo ao seu estilo e registre as
+  mudanças na seção 17.
+
+CONVENÇÕES
+- [X] = valor a preencher. (N) = número obrigatório (faltou →
+  pendência). (n) = número opcional (entra só se medido/ditado).
+- [MODELO] = frase-padrão deste modelo, a validar pelo médico no
+  primeiro caso real; depois de aprovada, marcar [DEFINITIVO] na
+  PARTE A.
+
+SUMÁRIO
+ 1. Fluxo de trabalho e fontes de dados
+ 2. Ditado e pendências
+ 3. Estrutura e layout do laudo
+ 4. Medidas
+ 5. Fórmulas e classificação
+ 6. Descrição
+ 7. Valvas
+ 8. Doppler — regras gerais e função diastólica
+ 9. Frases do Doppler por lesão
+10. Veia cava, PAD e pressão sistólica do VD
+11. Observação
+12. Conclusão
+13. Matriz de coerência (Conclusão × Valvas × Doppler × Observação)
+14. Pediátrico e variações de saída
+15. Geração técnica
+16. Rotina pós-laudo
+17. Pendências e novas decisões
+
+═══════════════════════════════════════════════════════════════════
+1. FLUXO DE TRABALHO E FONTES DE DADOS
+═══════════════════════════════════════════════════════════════════
+- Entradas possíveis: ditado (voz ou texto), fotos da tela/relatório
+  do aparelho, ficha de recepção, pedido médico, exame anterior.
+- Antes de perguntar, extrair o máximo das imagens: identificação,
+  nascimento, sexo, peso, altura, medidas lineares, volumes, Doppler
+  (E, A, e', E/e', VPS da IT, gradientes, VTI, PHT), veia cava, TAPSE,
+  S', FAC, strain.
+- Conversões e regras de dados: as do arquivo 01 (seção 6) e o
+  arredondamento do arquivo 01 (seção 7).
+- Rótulos do aparelho ambíguos ou valores implausíveis (ex.: DSVE ≥
+  DDVE; FE incompatível com a função ditada) → pendência, nunca
+  "corrigir" por conta própria.
+- Sequência: extrair → calcular → classificar → listar pendências de
+  todos os casos numa única resposta → gerar após "pode gerar" →
+  conferir → entregar.
+
+═══════════════════════════════════════════════════════════════════
+2. DITADO E PENDÊNCIAS
+═══════════════════════════════════════════════════════════════════
+- Lista de pendências por caso ("CASO 1 — iniciais"), numerada, com
+  a proposta de Claude ao lado de cada item, para o médico responder
+  "ok", com o número do item ou com o valor.
+- Itens que SEMPRE viram pendência:
+  · número obrigatório (N) ausente;
+  · grau ditado diferente do grau pela tabela (mostrar a conta; no
+    limite exato do corte, lembrar que a decisão é clínica);
+  · achado moderado ou maior que não está na Conclusão;
+  · achado que entrou ou saiu da Conclusão por regra deste modelo
+    (avisar o que foi acrescentado/retirado);
+  · cava não medida com IT presente (seção 10);
+  · achado sem frase-padrão (redigir proposta e pedir aprovação).
+- Duas medidas lineares do VE ditadas sem rótulo: a maior é a
+  diástole (DDVE) e a menor a sístole (DSVE) — confirmar se a
+  diferença for pequena.
+- A última versão ditada pelo médico prevalece sobre a anterior.
+
+═══════════════════════════════════════════════════════════════════
+3. ESTRUTURA E LAYOUT DO LAUDO
+═══════════════════════════════════════════════════════════════════
+ORDEM DAS SEÇÕES
+  Título → Identificação → MEDIDAS → DESCRIÇÃO → VALVAS →
+  ESTUDO DOPPLER → OBSERVAÇÃO → CONCLUSÃO → Legenda de siglas →
+  Assinatura (arquivo 01, seção 1) → [Imagens, se houver].
+
+PÁGINAS (alvo: 2 páginas)
+- Página 1: título, identificação, Medidas, Descrição, Valvas.
+- Página 2: Doppler, Observação, Conclusão, legenda, assinatura.
+- Página 3 (opcional): imagens (até 6, em grade), legenda curta.
+- Não quebrar uma seção entre páginas. Se não couber, compactar o
+  CONTEÚDO (juntar frases no mesmo parágrafo), não a fonte.
+
+TÍTULO E IDENTIFICAÇÃO
+- Título: "ECOCARDIOGRAMA TRANSTORÁCICO" (com strain:
+  "ECOCARDIOGRAMA TRANSTORÁCICO COM STRAIN").
+- Identificação em tabela de 3 colunas:
+    Paciente (linha própria, nome em destaque)
+    Nascimento | Idade | Data do exame
+    Sexo | Convênio | Solicitante
+    Peso | Altura | Superfície corporal
+- Campo não informado: Convênio/Solicitante em branco; Peso/Altura
+  "Não informado(a)" e SC em branco.
+- Páginas seguintes: cabeçalho curto "[Paciente] · Ecocardiograma
+  transtorácico · [data do exame]". Rodapé: "Página X de Y".
+- Visual (fonte, cores, margens) e layout por local: arquivo 01,
+  seções 4 e 8.
+
+LEGENDA DE SIGLAS (fonte menor, ao fim da página 2)
+Listar só as siglas usadas no laudo, por exemplo: SIV, PP, DDVE,
+DSVE, DAO, DAE, DDVD, FE, %D, SC, ERP, VCI, PAD, PSVD, VPS, VTI, PHT,
+ERO, TAPSE, FAC, VN.
+
+═══════════════════════════════════════════════════════════════════
+4. MEDIDAS
+═══════════════════════════════════════════════════════════════════
+Tabela de 3 colunas; formato "[Rótulo]: [valor] [unidade] ([VN])".
+Referências impressas (adulto; cortes por sexo na seção 5):
+  SIV (6 a 10 mm)          | DDVE (H 42–58; M 38–52 mm) | DDVD (≤ 41 mm, basal)
+  PP (6 a 10 mm)           | DSVE (H 25–40; M 22–35 mm) | FE (H 52–72%; M 54–74%)
+  DAO (seio; H ≤ 40; M ≤ 36 mm; conferir pela SC/idade)| DAE (H 30–40; M 27–38 mm)  | %D (≥ 25%)
+  ERP (≤ 0,42)             | Massa do VE (g)            | Massa/SC (H ≤ 115; M ≤ 95 g/m²)
+  Volume AE/SC (≤ 34 mL/m²)  ← quando medido (biplano)
+  VCI (≤ 21 mm) | Colapso inspiratório (> 50%)  ← quando medida
+Regras:
+- O médico pode trocar as referências impressas por outras de sua
+  preferência (registrar na PARTE A). As faixas acima são as de
+  normalidade da ASE/EACVI 2015, arredondadas.
+- Sem peso ou altura: SC e Massa/SC em branco; abaixo da legenda,
+  nota "Superfície corporal e massa indexada não calculadas por
+  ausência de peso/altura." Massa absoluta e ERP continuam.
+- Pediátrico: seção 14.
+
+═══════════════════════════════════════════════════════════════════
+5. FÓRMULAS E CLASSIFICAÇÃO
+═══════════════════════════════════════════════════════════════════
+FÓRMULAS (medidas em cm quando indicado)
+- SC (Mosteller) = √(altura[cm] × peso[kg] / 3600).
+- Volume (Teichholz) = 7 × D³ / (2,4 + D), D em cm.
+  FE = (Vd − Vs) / Vd × 100.
+- %D (fração de encurtamento) = (DDVE − DSVE) / DDVE × 100.
+- ERP (espessura relativa da parede) = 2 × PP / DDVE.
+- Massa do VE (ASE/Devereux), em g =
+  0,8 × 1,04 × [(SIV + DDVE + PP)³ − DDVE³] + 0,6 (cm).
+- Gradiente (mmHg) = 4 × V² (V em m/s).
+- PSVD = gradiente VD–AD (pela IT) + PAD.
+- Área mitral pelo PHT = 220 / PHT (ms).
+- Colapso da VCI = (máx − mín) / máx × 100.
+- Volume sistólico = área da VSVE × VTI VSVE; área = π × (D/2)².
+  Débito = VS × FC; índice cardíaco = débito / SC.
+
+CLASSIFICAÇÃO — ASE/EACVI 2015 (normal | discreto | moderado | importante)
+- Massa/SC (g/m²): H ≤ 115 | 116–131 | 132–148 | ≥ 149
+                   M ≤ 95  | 96–108  | 109–121 | ≥ 122
+- Espessura SIV/PP (cm): H 0,6–1,0 | 1,1–1,3 | 1,4–1,6 | ≥ 1,7
+                         M 0,6–0,9 | 1,0–1,2 | 1,3–1,5 | ≥ 1,6
+- DDVE (cm): H 4,2–5,8 | 5,9–6,3 | 6,4–6,8 | > 6,8
+             M 3,8–5,2 | 5,3–5,6 | 5,7–6,1 | > 6,1
+- FE (%): H 52–72 | 41–51 | 30–40 | < 30
+          M 54–74 | 41–53 | 30–40 | < 30
+- Volume AE/SC (mL/m²): ≤ 34 | 35–41 | 42–48 | > 48
+- DAE (cm): H 3,0–4,0 | 4,1–4,6 | 4,7–5,2 | ≥ 5,3
+            M 2,7–3,8 | 3,9–4,2 | 4,3–4,6 | ≥ 4,7
+  DAE e volume indexado divergentes → graduar pelo VOLUME.
+- VD: diâmetro basal > 41 mm, médio > 35 mm ou longitudinal > 83 mm
+  = aumentado (grau pelo médico). Função sistólica do VD reduzida se
+  TAPSE < 17 mm, S' < 9,5 cm/s ou FAC < 35%.
+
+GEOMETRIA DO VE (Massa/SC × ERP)
+- Massa normal + ERP ≤ 0,42 → normal (não vai para a Conclusão).
+- Massa normal + ERP > 0,42 → REMODELAMENTO CONCÊNTRICO.
+- Massa aumentada + ERP > 0,42 → HIPERTROFIA CONCÊNTRICA [grau].
+- Massa aumentada + ERP ≤ 0,42 → HIPERTROFIA EXCÊNTRICA [grau].
+- Sem SC: usar a massa absoluta (H > 224 g; M > 162 g = aumentada) e
+  avisar na pendência.
+
+ESTENOSES (para ALERTA; o grau final é do médico)
+- Aórtica: discreta VPS 2,6–2,9 m/s, gradiente médio < 20 mmHg, área
+  > 1,5 cm² | moderada 3,0–3,9 m/s, 20–39 mmHg, 1,0–1,5 cm² |
+  importante ≥ 4,0 m/s, ≥ 40 mmHg, < 1,0 cm² (área indexada < 0,6
+  cm²/m²). Critérios discordantes → pendência (considerar baixo
+  fluxo).
+- Mitral: área > 1,5 cm² discreta | 1,0–1,5 moderada | < 1,0
+  importante (gradiente médio depende da FC; informar a FC se
+  ditada). Verifique se você adota o corte de 1,5 cm² como
+  "significativa" (diretrizes mais recentes).
+- Pulmonar (gradiente de pico): < 36 discreta | 36–64 moderada |
+  > 64 mmHg importante.
+
+REGURGITAÇÕES (parâmetros de apoio; grau final integrado pelo médico)
+- Mitral: importante se VC ≥ 7 mm, ERO ≥ 0,40 cm², volume
+  regurgitante ≥ 60 mL; discreta se VC < 3 mm, ERO < 0,20 cm²,
+  volume < 30 mL.
+- Aórtica: importante se VC > 6 mm, PHT < 200 ms, reversão
+  holodiastólica na aorta abdominal; discreta se VC < 3 mm, PHT
+  > 500 ms.
+- Tricúspide: importante se VC ≥ 7 mm, ERO ≥ 0,40 cm².
+
+═══════════════════════════════════════════════════════════════════
+6. DESCRIÇÃO
+═══════════════════════════════════════════════════════════════════
+Itens em linhas próprias, com subitens recuados:
+  Septo interventricular — Movimento: [Normal/…] · Espessura: [Normal/
+    Aumento discreto/moderado/importante]
+  Parede posterior — Movimento · Espessura
+  Ventrículo esquerdo — Dimensões: [Normais/Aumento …] · Função
+    sistólica global: [Normal/Disfunção discreta/moderada/importante]
+  Contração segmentar — [Sem alterações] ou uma linha por alteração:
+    "[Hipocinesia/Acinesia/Discinesia]: [região/segmentos] da parede
+    [X]" (modelo de 17 segmentos)
+  Aorta — [Normal/Aumento …]
+  Átrio esquerdo — [Normal/Aumento …]
+  Átrio direito — [Normal/Aumento …]
+  Ventrículo direito — Dimensões · Função sistólica
+  Pericárdio — [Normal/Derrame …]
+- O grau da hipertrofia/remodelamento fica na Conclusão; na Descrição
+  só a espessura.
+
+═══════════════════════════════════════════════════════════════════
+7. VALVAS
+═══════════════════════════════════════════════════════════════════
+Uma linha por valva (Mitral, Aórtica, Tricúspide, Pulmonar). Aqui
+vai o ASPECTO; o grau fica na Conclusão e os números no Doppler.
+  Normal → "Normal."
+  Regurgitação → "Competente com refluxo [mínimo]." ou "Insuficiente."
+  Espessamento/calcificação → "Espessada[, com calcificação]
+    [; insuficiente/estenótica]."
+  Prolapso → "Prolapso do folheto [anterior/posterior]
+    [; insuficiente]."
+  Prótese → "Prótese [biológica/mecânica] [normofuncionante/com
+    disfunção — descrever]."
+  Plastia → "Pós-plastia [; insuficiente]."
+  Pulmonar com sinais de HP → ver arquivo 01, seção 10.
+
+═══════════════════════════════════════════════════════════════════
+8. DOPPLER — REGRAS GERAIS E FUNÇÃO DIASTÓLICA
+═══════════════════════════════════════════════════════════════════
+- A seção sempre existe. Exame sem achados: [MODELO] "Fluxos
+  transvalvares com velocidades e padrões dentro da normalidade."
+- Com achados: uma frase por achado e, ao fim, [MODELO] "Demais
+  fluxos transvalvares dentro da normalidade."
+- Números (velocidades, gradientes, VTI, PHT, ERO, PSVD) ficam AQUI;
+  não repetir o grau da lesão.
+- Ordem: mitral → aórtica → tricúspide (com PSVD) → pulmonar →
+  shunts → outros fluxos → função diastólica → S'/débito.
+
+FUNÇÃO DIASTÓLICA (ASE/EACVI 2016)
+Critérios: e' septal < 7 cm/s ou e' lateral < 10 cm/s; E/e' média
+> 14; VPS da IT > 2,8 m/s; volume AE/SC > 34 mL/m².
+- FE normal e sem doença miocárdica: < 50% dos critérios positivos →
+  normal; > 50% → disfunção (graduar como abaixo); 50% →
+  indeterminada.
+- FE reduzida ou doença miocárdica:
+  · E/A ≤ 0,8 e E ≤ 50 cm/s → grau I;
+  · E/A ≥ 2 → grau III;
+  · demais: usar E/e', IT e volume AE — 2 ou 3 positivos → grau II;
+    2 ou 3 negativos → grau I; só 2 disponíveis e discordantes →
+    indeterminada.
+- Fibrilação atrial ou ritmo muito irregular → não graduar (frase de
+  "não avaliada").
+Frases [MODELO]:
+  Grau I: "Padrão de alteração do relaxamento do ventrículo esquerdo
+  (disfunção diastólica grau I), com pressões de enchimento normais."
+  Grau II: "Padrão pseudonormal, compatível com disfunção diastólica
+  grau II e pressões de enchimento do ventrículo esquerdo elevadas."
+  Grau III: "Padrão restritivo, compatível com disfunção diastólica
+  grau III e pressões de enchimento do ventrículo esquerdo
+  acentuadamente elevadas."
+  Indeterminada: "Parâmetros de função diastólica discordantes;
+  função diastólica do ventrículo esquerdo indeterminada."
+  Não avaliada: "Função diastólica do ventrículo esquerdo não
+  avaliada [motivo: ritmo irregular/…]."
+  Valores (linha seguinte, quando medidos): "E: [X] cm/s; A: [X]
+  cm/s; E/A: [X]; e' septal: [X] cm/s; e' lateral: [X] cm/s; E/e'
+  média: [X]."
+- Função normal: só a linha de valores (se medidos).
+
+═══════════════════════════════════════════════════════════════════
+9. FRASES DO DOPPLER POR LESÃO [MODELO]
+═══════════════════════════════════════════════════════════════════
+INSUFICIÊNCIAS (todas as valvas)
+"Refluxo [sistólico/diastólico] [mitral/aórtico/tricúspide/pulmonar]
+ao mapeamento de fluxo em cores[, jato central/excêntrico dirigido à
+parede X]."
+(n) "Vena contracta: [X] mm. ERO: [X] cm². Volume regurgitante: [X]
+mL." · aórtica (n) "PHT: [X] ms." · "Reversão holodiastólica do
+fluxo na aorta [descendente/abdominal]."
+Moderada ou importante sem números → perguntar se houve
+quantificação.
+
+ESTENOSE AÓRTICA
+"Fluxo sistólico acelerado através da valva aórtica, com velocidade
+máxima de (N)[X] cm/s, gradiente sistólico máximo de (N)[X] mmHg e
+gradiente médio de (N)[X] mmHg."
+(n) "Área valvar aórtica (equação de continuidade): [X] cm² ([X]
+cm²/m²). Índice adimensional: [X]."
+
+ESTENOSE MITRAL
+"Fluxo diastólico acelerado através da valva mitral, com gradiente
+médio de (N)[X] mmHg[ (FC [X] bpm)]."
+"Área valvar mitral estimada pelo PHT: (N)[X] cm²." (planimetria,
+quando medida, vai na Observação)
+
+ESTENOSE PULMONAR
+"Fluxo sistólico acelerado através da valva pulmonar, com gradiente
+sistólico máximo de (N)[X] mmHg (velocidade de [X] cm/s)."
+
+PRÓTESES
+"Prótese [biológica/mecânica] em posição [X] com gradiente
+[médio/máximo] de (N)[X] mmHg[, velocidade máxima de [X] cm/s]."
+(n) aórtica: "Índice adimensional: [X]." · mitral: "PHT: [X] ms."
+Refluxo: "[Refluxo central discreto, de aspecto fisiológico / Refluxo
+paravalvar junto a [região]]."
+
+FLUXO ACELERADO SEM ESTENOSE
+"Fluxo discretamente acelerado através da valva [X] (velocidade
+máxima de [X] cm/s), sem critérios de estenose."
+
+SHUNTS
+- CIA/FOP: "Fluxo através do septo interatrial, com direção
+  [esquerda-direita/bidirecional/direita-esquerda]." Diâmetro e tipo
+  → Observação.
+- CIV: "Fluxo sistólico através do septo interventricular, com
+  direção [X] e gradiente máximo de (N)[X] mmHg." Diâmetro e
+  localização → Observação.
+- Canal arterial: "Fluxo contínuo do canal arterial para a artéria
+  pulmonar, com gradiente máximo de (N)[X] mmHg." Diâmetro →
+  Observação.
+- (n) "Relação Qp/Qs estimada em [X]."
+
+OBSTRUÇÃO DA VIA DE SAÍDA DO VE
+"Fluxo acelerado na via de saída do ventrículo esquerdo, com
+gradiente máximo de [X] mmHg [em repouso/após manobra de Valsalva]."
+
+DÉBITO (quando ditado)
+"VTI da VSVE: [X] cm; diâmetro da VSVE: [X] mm; volume sistólico:
+[X] mL; débito cardíaco: [X] L/min; índice cardíaco: [X]
+L/min/m²."
+
+S' DO VD
+"Onda S' do anel tricúspide (Doppler tecidual): [X] cm/s (VN ≥ 9,5
+cm/s)."
+
+Achado sem frase aqui → redigir proposta, marcar [MODELO] na lista
+de pendências e, após aprovação, registrar na PARTE A.
+
+═══════════════════════════════════════════════════════════════════
+10. VEIA CAVA, PAD E PRESSÃO SISTÓLICA DO VD
+═══════════════════════════════════════════════════════════════════
+PAD pela VCI (ASE):
+  VCI ≤ 21 mm e colapso > 50% → 3 mmHg
+  VCI > 21 mm e colapso < 50% → 15 mmHg
+  demais combinações → 8 mmHg
+COM IT mensurável e VCI medida:
+  Doppler: "Refluxo tricúspide ao mapeamento de fluxo em cores, com
+  velocidade máxima de (N)[X] cm/s, permitindo estimar a pressão
+  sistólica do ventrículo direito em [X] mmHg."
+  Observação: "Pressão atrial direita estimada em [X] mmHg pela veia
+  cava inferior."
+COM IT e SEM VCI → pendência com duas opções:
+  OPÇÃO 1 — sem PSVD: Doppler com velocidade e gradiente VD–AD;
+    Observação "Veia cava inferior não avaliada; pressão sistólica do
+    ventrículo direito não estimada."
+  OPÇÃO 2 — PAD informada pelo médico (ex.: 5 ou 10 mmHg): PSVD =
+    gradiente + PAD informada; Observação "Pressão atrial direita
+    considerada em [X] mmHg para a estimativa da pressão sistólica do
+    ventrículo direito."
+VENTILAÇÃO MECÂNICA: não estimar a PAD pela cava; perguntar (Opção 1
+ou PAD/PVC informada).
+SEM IT: não citar PSVD; se a VCI foi medida, só a frase da PAD.
+PROBABILIDADE DE HP (ESC/ERS 2022, pela VPS da IT): ≤ 2,8 m/s baixa
+| 2,9–3,4 intermediária | > 3,4 m/s alta, ajustada por outros
+sinais. Grau de HP e frases: arquivo 01, seção 10, e PARTE A.
+
+═══════════════════════════════════════════════════════════════════
+11. OBSERVAÇÃO
+═══════════════════════════════════════════════════════════════════
+Só achados anatômicos/estruturais e notas técnicas; números de fluxo
+ficam no Doppler (exceto áreas por planimetria e diâmetros de
+defeitos). Uma frase por linha, nesta ordem:
+ 1. Qualidade técnica: [MODELO] "Exame com janela acústica
+    [adequada/limitada]."
+ 2. "Estudo complementado com mapeamento de fluxo em cores."
+ 3. Achados anatômicos (espessamentos, calcificações, prolapsos,
+    defeitos septais com diâmetro, massas, trombos, vegetações).
+ 4. FE por Simpson e volumes (quando medidos): "FE pelo método de
+    Simpson biplanar: [X]%. Volumes diastólico e sistólico finais do
+    VE: [X] e [X] mL ([X] e [X] mL/m²)."
+ 5. Strain (ETS): ver PARTE A, seção C.
+ 6. Ventrículo direito: TAPSE/FAC/S' conforme a PARTE A, seção F.
+ 7. Diâmetro da aorta ascendente, se medido.
+ 8. Comparação com exame anterior: "Em relação ao exame de [data],
+    [o que mudou]."
+ 9. Veia cava/PAD (seção 10) e frase de HP (arquivo 01, seção 10).
+10. [MODELO] Regurgitação tricúspide ou pulmonar discreta como ÚNICO
+    achado: "Refluxo tricúspide/pulmonar discreto é achado frequente
+    em indivíduos normais." (a "frase dos 80%" citada na PARTE A).
+
+═══════════════════════════════════════════════════════════════════
+12. CONCLUSÃO
+═══════════════════════════════════════════════════════════════════
+- CAIXA ALTA, um item por linha, terminando em ponto, sem números.
+- Ordem sugerida: VE (geometria, dimensões, função global,
+  contração segmentar) → valvas (da mais grave para a menos grave) →
+  átrios → VD → aorta → pericárdio → HP → diastologia → outros.
+- Exame normal: "ECOCARDIOGRAMA DENTRO DOS LIMITES DA NORMALIDADE."
+  [MODELO] (ou a forma preferida do médico, ex.: "NORMAL.").
+- Só achados funcionais mínimos (refluxo tricúspide discreto,
+  diastologia grau I isolada): "NORMAL SOB O ASPECTO ANATÔMICO."
+  [MODELO] — ver a regra do achado único na PARTE A, seção H.
+- Lesão valvar: "[INSUFICIÊNCIA/ESTENOSE] [VALVA] DE GRAU
+  [DISCRETO/MODERADO/IMPORTANTE]."
+- Prótese: "PRÓTESE [BIOLÓGICA/MECÂNICA] EM POSIÇÃO [X]
+  [NORMOFUNCIONANTE]."
+- Geometria: seção 5. Disfunção: "DISFUNÇÃO SISTÓLICA DO VENTRÍCULO
+  [ESQUERDO/DIREITO] DE GRAU [X]."
+- Contração segmentar: "[HIPOCINESIA/ACINESIA] DA[S] [REGIÃO/PAREDES]
+  [X] DO VENTRÍCULO ESQUERDO."
+- Diastologia: grau I só quando houver outros achados; graus II e III
+  sempre; indeterminada nunca.
+- Achado moderado ou maior fora da Conclusão → pendência.
+
+═══════════════════════════════════════════════════════════════════
+13. MATRIZ DE COERÊNCIA
+═══════════════════════════════════════════════════════════════════
+Para cada item da Conclusão, conferir (campo faltando = pendência):
+  Insuficiência valvar → Valvas "Insuficiente" | Doppler frase de
+    refluxo (+ VC/ERO/PHT se medidos)
+  Estenose aórtica → Valvas "estenótica" | Doppler VPS + gradientes
+    (N) | área (n)
+  Estenose mitral → Valvas "estenótica" | Doppler gradiente médio +
+    área pelo PHT (N) | planimetria na Observação (n)
+  Estenose pulmonar → Valvas "estenótica" | Doppler gradiente (N)
+  Prótese → Valvas "Prótese…" | Doppler gradiente (N)
+  Shunt → Doppler direção (+ gradiente na CIV/canal) | Observação
+    tipo e diâmetro
+  HP → Doppler PSVD | Observação frase de HP | Valvas pulmonar
+  Disfunção diastólica → Doppler frase do grau (+ valores)
+  Hipertrofia/remodelamento → Medidas (massa, ERP) | Descrição
+    (espessura)
+
+═══════════════════════════════════════════════════════════════════
+14. PEDIÁTRICO E VARIAÇÕES DE SAÍDA
+═══════════════════════════════════════════════════════════════════
+PEDIÁTRICO (< 18 anos, salvo pedido do médico)
+- Omitir as referências de adulto entre parênteses, ERP, massa e
+  massa indexada; idade em meses abaixo de 2 anos.
+- Descrição: "Normal para a faixa etária" quando aplicável.
+- Se o médico usar escores Z, informar o valor e a fonte de
+  referência indicada por ele.
+- Legenda sem a fórmula de massa.
+VARIAÇÕES
+- Sem peso/altura → seção 4.
+- Sem VCI → seção 10 (Opção 1 ou 2).
+- Ritmo irregular → diastologia "não avaliada"; Observação "Ritmo
+  irregular durante o exame[, sugestivo de fibrilação atrial]."
+- Exame em leito/UTI → Observação "Exame realizado no leito, com
+  limitação técnica."
+- Lote de exames antigos sem cava/diastologia → regras definidas
+  pelo médico para aquele lote.
+- Local com layout próprio → arquivo 01, seção 4.
+
+═══════════════════════════════════════════════════════════════════
+15. GERAÇÃO TÉCNICA
+═══════════════════════════════════════════════════════════════════
+- Formato, visual e conferência: arquivo 01, seção 8 (DOCX → PDF,
+  conferência de páginas, texto e leitura visual).
+- Nome do arquivo: arquivo 01, seção 5.
+- Antes de entregar, conferir: identificação completa, contas
+  refeitas (SC, FE, %D, massa, ERP, PSVD), matriz da seção 13,
+  siglas da legenda, 2 páginas, assinatura sem texto extra.
+
+═══════════════════════════════════════════════════════════════════
+16. ROTINA PÓS-LAUDO
+═══════════════════════════════════════════════════════════════════
+Só quando o médico pedir: salvar na pasta "a assinar" do local →
+assinatura digital pelo próprio médico (arquivo 01, seção 9) →
+envio aos destinatários do local (arquivo 01, seção 1; só com o "sim"
+do médico para aquele envio) → mover para "enviados". Nunca enviar
+dados de paciente a destinatário que não esteja configurado.
+
+═══════════════════════════════════════════════════════════════════
+17. PENDÊNCIAS E NOVAS DECISÕES
+═══════════════════════════════════════════════════════════════════
+[ ] Revisar os cortes e as frases [MODELO] deste modelo-base.
+[ ] Validar as frases no primeiro caso real de cada tipo e registrar
+    as aprovadas na PARTE A, seção L.
+[ ] Definir a forma da Conclusão do exame normal.
+
+FIM DO ARQUIVO 02

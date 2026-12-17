@@ -1,0 +1,3 @@
+﻿"codigo";"local";"email_faturamento";"email_copia";"dia_fechamento";"prazo_pagamento_dias";"prazo_recurso_dias";"formato_relatorio";"modo";"liberado_real_em";"pasta_laudos";"ativo";"faturado_por"
+"EXA";"Clínica Exemplo A";"faturamento@exemplo.invalid";"";"25";"30";"30";"os dois";"teste";"";"";"sim";""
+"EXB";"Hospital Exemplo B";"faturamento@exemplo.invalid";"";"";"45";"30";"pdf";"teste";"";"";"sim";""
